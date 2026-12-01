@@ -6,6 +6,7 @@ import { INFORMATION_ROUTES, informationLinks } from '../information.js';
 import * as D from '../data.js';
 import { signInEmails, addSignInEmail, removeSignInEmail, linkErrorText } from '../link-email.js';
 import { directoryArt } from '../directory-art.js';
+import {liveDealGalleryRender,liveDealGalleryMount} from '../deal-gallery.js';
 import { studentDealClaimRender, studentDealClaimMount } from '../deal-flow.js';
 import { claimId } from '../live-deals.js';
 import { tr, getLang } from '../i18n.js';
@@ -309,6 +310,7 @@ function directoryCategory(type) {
 // deals and cafés. Hooks kept for tests: #q #cmap #clist .checkout-shop(-action) #nearby-locate #loc-h/#loc-p
 // #directory-filters [data-type]/[data-ventures] #directory-deals #checkout-deals #directory-results-count .checkout-card.
 async function directoryRender(app, [mode] = []) {
+  if(mode==='deals')return liveDealGalleryRender(app);
   const merchants = await D.listVerifiedMerchants(app.ctx); app._merchants = merchants;
   const types = ['All', ...new Set(merchants.map((m) => m.type)), 'Student ventures'];
   const selected = mode === 'idea' ? 'Student ventures' : 'All';
@@ -343,6 +345,7 @@ async function directoryRender(app, [mode] = []) {
   </div>`;
 }
 function directoryMount(root, app, [mode] = []) {
+  if(mode==='deals')return liveDealGalleryMount(root,app);
   let pos = null, map = null, stop = null, disposed = false;
   let activeType = mode === 'idea' ? 'Student ventures' : 'All', query = '', permission = null, watchToken = 0, requested = false, centerOnFix = true;
   const focusId = mode && !['idea', 'deals', 'cafes'].includes(mode) ? mode : null;

@@ -3,6 +3,7 @@
    service worker; on the dev server it lives at /admin/ on this address, so this worker leaves it alone. */
 const VERSION = 'umc-__VERSION__';
 const SHELL = [
+  'js/deal-gallery.js',
   'js/event-submissions-data.js','js/event-submissions-ui.js',
   'js/event-gallery.js','js/event-calendar.js','js/event-categories.js','js/event-catalog.js','js/event-reactions.js',
   'css/motion.css?v=__VERSION__', 'js/motion.js',

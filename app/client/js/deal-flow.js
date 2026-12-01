@@ -215,7 +215,9 @@ export async function studentDealClaimRender(app, [id] = []) {
   const snap = await app.backend.sdk.getDoc(app.backend.sdk.doc(app.ctx.db, 'deals', id));
   if (!snap.exists()) return unavailable('Deal unavailable');
   const deal = { id: snap.id, ...snap.data() }, merchant = await D.getMerchant(app.ctx, deal.merchantId);
-  if (!merchant) return unavailable('Deal unavailable');
+  if (!merchant || merchant.status !== 'verified') return unavailable('Deal unavailable');
+  const status = D.dealStatus(deal, merchant, null, D.clock(app.ctx));
+  const poster = D.dealPosterImage(deal);
   const claim = await L.myDealClaim(app.ctx, id);
   app._studentDeal = { deal, claim };
   const pts = claim?.rewardPoints ?? app.rules.liveDealPoints;
@@ -227,13 +229,15 @@ export async function studentDealClaimRender(app, [id] = []) {
       <h1 class="oz-claim-title" id="deal-claim-title" tabindex="-1">${claim ? 'Your deal claim' : 'Claim a live deal'}</h1>
       <p id="deal-claim-subtitle"${claim ? '' : ' hidden'}>${claim ? 'At the counter' : ''}</p>
     </header>
+    ${poster ? `<img class="oz-claim-poster" src="${esc(poster)}" alt="${esc(deal.title)}">` : ''}
     <section class="oz-claim-card oz-claim-ticket" aria-label="Deal">
       <div class="oz-claim-ticket-top"><span class="oz-deal-badge" aria-hidden="true">${ozIcon('stall')}</span>
         <div class="oz-claim-ticket-text"><p class="oz-claim-shop" data-no-i18n>${esc(merchant.name)}</p><h2 data-no-i18n>${esc(deal.title)}</h2></div>
         ${pts > 0 ? `<span class="oz-tag oz-tag-points oz-claim-pts">+${n(pts)} pts</span>` : ''}</div>
       ${benefit ? `<p class="oz-claim-benefit" data-no-i18n>${esc(benefit)}</p>` : ''}
     </section>
-    ${claim ? '<div id="deal-confirmation" aria-live="polite"></div>' : `
+    ${claim ? '<div id="deal-confirmation" aria-live="polite"></div>' : status !== 'Available' ? `
+      <section class="oz-claim-card oz-claim-unavailable"><h2>${esc(status)}</h2><p>This live deal is not available right now.</p>${claimBack('primary')}</section>` : `
       <section class="oz-claim-card oz-claim-ready" id="deal-camera-idle">
         <div class="oz-claim-frame" aria-hidden="true"><i></i><i></i><i></i><i></i>${ozIcon('scan')}<span class="oz-claim-sweep"></span></div>
         <p class="oz-claim-ready-text">Ask staff for this deal’s QR</p>
@@ -296,6 +300,7 @@ export function studentDealClaimMount(root, app) {
   if (!$('#deal-claim-title', root)) return null;
   const { deal, claim } = app._studentDeal;
   if (claim) return mountClaimStatus(root, app, claim);
+  if (!$('#start-deal-scan', root)) return null;
   const video = $('#deal-cam', root), ready = $('#deal-camera-idle', root), scanner = $('#deal-scanner-panel', root);
   const title = $('#deal-claim-title', root), retry = $('#retry-deal-scan', root);
   const status = $('#deal-scan-status', root), instructions = $('#deal-scan-instructions', root);

@@ -6,7 +6,7 @@ import * as D from '../data.js';
 import * as L from '../live-deals.js';
 import { merchantDealQRRender, merchantDealQRMount } from '../deal-flow.js';
 import { safeImg, $, $$, esc, icon, rm, n, toast, sheet, closeSheet, confirmSheet, busy, errText, fmtDate, fmtTime, timeAgo, confetti, renderQR,
-  startScanner, compressImage, barChart, colorFor, initials, downloadCSV } from '../ui.js';
+  startScanner, compressImage, onSheetClose, barChart, colorFor, initials, downloadCSV } from '../ui.js';
 import { pinPicker, hasPin, inGeoBox } from '../map.js';
 import { surveyHTML, surveyMount, merchantLogo, studentShopRender, studentShopMount } from './student.js';
 import { avatarSVG, defaultFor } from '../avatar.js';
@@ -497,6 +497,7 @@ async function promoteRender(app, [section] = []) {
               const live = status === 'Available', published = ['approved', 'published'].includes(d.status);
               return `<article class="mer-deal-card oz-mdeal ${live ? 'is-live' : ''}">
                 <div class="oz-mdeal-top"><h3 data-no-i18n>${esc(d.title)}</h3><span class="oz-tag oz-tag-${live ? 'success' : d.status === 'rejected' ? 'peach' : d.status === 'pending' ? 'warning' : 'lilac'}">${esc(live ? 'Live now' : status)}</span></div>
+                ${D.dealPosterImage(d) ? `<img class="oz-mdeal-poster" src="${esc(D.dealPosterImage(d))}" alt="${esc(d.title)}" loading="lazy">` : ''}
                 ${d.benefit && !same(d.benefit, d.title) ? `<p class="deal-benefit" data-no-i18n>${esc(d.benefit)}</p>` : ''}
                 <p class="oz-mdeal-meta"><span>${D.hhmm(d.startMin)}–${D.hhmm(d.endMin)} MYT</span> · <span>under ${d.threshold}% full</span></p>
                 <div class="oz-mdeal-foot mer-deal-actions">${dealActions(d, live, published)}${d.status !== 'rejected' ? `<button class="oz-btn oz-btn-ghost oz-btn-sm" data-edit-deal="${esc(d.id)}"><span>Edit</span></button>` : ''}<button class="oz-btn oz-btn-sm oz-mdanger mer-deal-remove" data-remove-deal="${esc(d.id)}"><span>Remove</span></button></div>
@@ -513,17 +514,33 @@ const WAY_GLYPH = { zap: 'check', 'qr-code': 'scan', store: 'stall', ticket: 'vo
 const wayFacts = (list) => `<ul class="mer-way-facts oz-mfacts">${list.map(([ic, t]) => `<li>${ozIcon(WAY_GLYPH[ic] || ic)}<span>${t}</span></li>`).join('')}</ul>`;
 // The live-deal builder, for a new deal or (with a deal) for editing one.
 function dealSheet(app, deal = null) {
+  let poster=D.dealPosterImage(deal),uploading=false,closed=false;
   const v = (k, d = '') => esc(deal?.[k] ?? d);
   const time = (min, d) => (Number.isFinite(min) ? D.hhmm(Math.min(min, 1439)) : d);
   const el = sheet(`<h2 class="oz-msheet-title">${deal ? 'Edit live deal' : 'New live deal'}</h2>
-    <div class="oz-mdeal-preview mer-deal-preview"><p class="oz-mkicker">Student preview</p><h3 id="deal-preview-title" data-no-i18n></h3><p class="oz-mdeal-meta"><span id="deal-preview-time"></span> · <span>under <b id="deal-preview-threshold"></b> full</span></p>${ozTag(deal ? 'Changes show to students straight away' : 'Publishes instantly, no approval needed', 'warning')}</div>
+    <div class="oz-mdeal-preview mer-deal-preview"><img id="deal-preview-poster" class="oz-mdeal-poster" alt="Deal poster preview" ${poster ? `src="${esc(poster)}"` : 'hidden'}><p class="oz-mkicker">Student preview</p><h3 id="deal-preview-title" data-no-i18n></h3><p class="oz-mdeal-meta"><span id="deal-preview-time"></span> · <span>under <b id="deal-preview-threshold"></b> full</span></p>${ozTag(deal ? 'Changes show to students straight away' : 'Publishes instantly, no approval needed', 'warning')}</div>
     <form id="df" class="oz-form mer-builder">
     <label class="oz-field">Name<input name="title" required minlength="3" maxlength="60" placeholder="e.g. Afternoon study break" value="${v('title')}"></label>
+    <div class="oz-field oz-mposter-field"><label for="deal-poster-input">Deal poster (optional)</label><input id="deal-poster-input" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG or WebP. Up to 10 MB.</small>
+      <button type="button" class="oz-btn oz-btn-ghost oz-btn-sm" id="remove-deal-poster" ${poster ? '' : 'hidden'}><span>Remove poster</span></button><p class="oz-ferror" id="deal-poster-error" role="alert" hidden></p></div>
     <label class="oz-field">Discount details<input name="benefit" required minlength="3" maxlength="160" placeholder="e.g. 20% off any coffee" value="${v('benefit')}"></label>
     <div class="oz-mgrid2"><label class="oz-field">From<input name="start" type="time" required value="${time(deal?.startMin, '14:00')}"></label><label class="oz-field">Until<input name="end" type="time" required value="${time(deal?.endMin, '17:00')}"></label></div>
     <div class="oz-mgrid2"><label class="oz-field">Only while seats taken under (%)<input name="threshold" type="number" min="1" max="100" required value="${v('threshold', 60)}"></label></div>
     <ul class="oz-mfacts"><li>${ozIcon('community')}<span>Each student can claim each deal once a day.</span></li><li>${ozIcon('clock')}<span>A claim lasts 15 minutes. Apply the discount before then.</span></li></ul>
-    <button class="oz-btn oz-btn-primary oz-btn-md oz-btn-block"><span>${deal ? 'Save changes' : 'Publish deal'}</span></button></form>`);
+    <button type="submit" class="oz-btn oz-btn-primary oz-btn-md oz-btn-block"><span>${deal ? 'Save changes' : 'Publish deal'}</span></button></form>`);
+  onSheetClose(() => { closed = true; });
+  const posterPreview = () => { const img = $('#deal-preview-poster', el); img.hidden = !poster; if (poster) img.src = poster; else img.removeAttribute('src'); $('#remove-deal-poster', el).hidden = !poster; };
+  $('#remove-deal-poster', el).onclick = () => { poster = ''; posterPreview(); };
+  $('#deal-poster-input', el).onchange = async (event) => {
+    const file = event.target.files[0]; if (!file) return;
+    const error = $('#deal-poster-error', el), submit = $('#df button[type=submit]', el);
+    error.hidden = true;
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) { error.textContent = 'Choose a JPG, PNG or WebP poster under 10 MB.'; error.hidden = false; event.target.value = ''; return; }
+    uploading = true; submit.disabled = true; event.target.disabled = true; $('#remove-deal-poster', el).disabled = true;
+    try { const image = D.cleanDealPoster(await compressImage(file, 1400, .86)); if (!closed) { poster = image; posterPreview(); } }
+    catch (err) { if (!closed) { error.textContent = err.message; error.hidden = false; } }
+    finally { uploading = false; if (!closed) { submit.disabled = false; event.target.disabled = false; $('#remove-deal-poster', el).disabled = false; event.target.value = ''; } }
+  };
   const preview = () => {
     const form = $('#df', el);
     const title = $('#deal-preview-title', el);
@@ -534,10 +551,10 @@ function dealSheet(app, deal = null) {
   };
   $('#df', el).addEventListener('input', preview); preview();
   $('#df', el).onsubmit = (e) => {
-    e.preventDefault(); const f = e.target; const s = D.parseHHMM(f.start.value), en = D.parseHHMM(f.end.value);
+    e.preventDefault();if(uploading)return; const f = e.target; const s = D.parseHHMM(f.start.value), en = D.parseHHMM(f.end.value);
     if (en <= s) return toast('The end time must be after the start time.', true);
-    const fields = { title: f.title.value, benefit: f.benefit.value, startMin: s, endMin: en, threshold: Math.floor(+f.threshold.value) };
-    busy($('button', el), async () => {
+    const fields = { title: f.title.value, benefit: f.benefit.value, posterImage:poster, startMin: s, endMin: en, threshold: Math.floor(+f.threshold.value) };
+    busy($('#df button[type=submit]', el), async () => {
       try {
         if (deal) { await D.editDeal(app.ctx, deal.id, fields); toast('Deal updated.'); }
         else { await D.createDeal(app.ctx, { ...fields, bonus: 0, limit: 1 }); toast('Live deal published.'); }

@@ -1,5 +1,6 @@
 import { learningPlan, unspentPointExposure } from '../points-policy.js';
 import { pointsPageRender } from '../points-guide.js';
+import {adminDealsRender,adminDealsMount,bindAdminDealEditors} from '../deal-admin.js';
 import {eventAdminRender,eventAdminMount} from '../event-admin.js';
 // Admin dashboard: verification, approvals, PayNet lists, reconciliation, rewards and budget, KPIs, settings.
 import * as D from '../data.js';
@@ -22,7 +23,7 @@ const toMs = D.toMs;
 const NAV_GROUPS = [
   [null, [['overview', 'Overview', 'layout-dashboard'], ['dashboard', 'Dashboard', 'chart-column']]],
   ['To review', [['merchants', 'Merchants', 'store'], ['approvals', 'Approvals', 'list-checks'], ['feedback', 'Feedback', 'mail'], ['closures', 'Account closures', 'trash-2']]],
-  ['Programme', [['campaigns', 'Campus events', 'calendar'], ['rewards', 'Rewards and budget', 'gift'], ['vouchers', 'Voucher program', 'ticket'], ['initiatives', 'Initiatives', 'target'], ['people', 'Students', 'users']]],
+  ['Programme', [['deals', 'Live deals', 'badge-percent'], ['campaigns', 'Campus events', 'calendar'], ['rewards', 'Rewards and budget', 'gift'], ['vouchers', 'Voucher program', 'ticket'], ['initiatives', 'Initiatives', 'target'], ['people', 'Students', 'users']]],
   ['Reports', [['paynet', 'PayNet list', 'send'], ['recon', 'Activity check', 'search'], ['kpis', 'Money check results', 'piggy-bank'], ['stall-survey', 'Merchant assessment', 'star']]],
 ];
 const NAV_FOOT = [['activity', 'Activity log', 'history'], ['settings', 'Settings', 'settings']];
@@ -80,7 +81,7 @@ async function overviewRender(app) {
   if (!(await D.programmeReady(app.ctx)) || !(await D.rulesUpToDate(app.ctx))) { await D.initProgramme(app.ctx); app.rules = await D.getRules(app.ctx); }
   const [users, merchants, welfare, league, deals, requests] = await Promise.all([D.listUsers(app.ctx), D.listMerchantsAll(app.ctx),
     app.backend.sdk.getDoc(app.backend.sdk.doc(app.ctx.db, 'stats', 'welfare')), app.backend.sdk.getDoc(app.backend.sdk.doc(app.ctx.db, 'stats', 'league')), D.approvedDeals(app.ctx), D.pendingWelfareRequests(app.ctx)]);
-  const liveDeals = await D.dealOverview(app.ctx, deals, merchants);
+  const liveDeals = await D.dealOverview(app.ctx, deals, merchants);app._hepOverviewDeals=liveDeals;
   const students = users.filter((u) => u.role === 'student');
   const verified = merchants.filter((m) => m.status === 'verified');
   const pending = merchants.filter((m) => m.status === 'pending');
@@ -109,11 +110,12 @@ async function overviewRender(app) {
           <div class="oz-aline">${hepGlyph('shield')}<span><b>${verified.length ? readiness + '%' : '–'} <span>staff ready</span></b><small>${n(ready)} / ${n(verified.length)} <span>verified merchants ready</span></small></span>
             <span class="oz-abar" role="progressbar" aria-label="Merchant readiness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${readiness}"><i style="width:${readiness}%"></i></span></div>
         </div></section>
-      <section class="oz-acard"><div class="oz-acard-head"><h2>Live deals</h2><a class="oz-link" href="#/recon">View activity</a></div>
+      <section class="oz-acard"><div class="oz-acard-head"><h2>Live deals</h2><a class="oz-link" href="#/deals">Manage deals</a></div>
         <p class="oz-anote"><span class="num">${n(live)}</span> <span>live now</span> · <span class="num">${n(deals.length)}</span> <span>published by merchants</span></p>
         <div class="oz-alist">${liveDeals.map(({ deal: d, merchant: m, status }) => `<div class="oz-aline ${status === 'Available' ? 'is-live' : ''}">
           <span><b>${esc(d.title)}</b><small><span data-no-i18n>${esc(m?.name || d.merchantName)}</span> · ${D.hhmm(d.startMin)}–${D.hhmm(d.endMin)} MYT · ${m?.seats ? `${m.occupied}/${m.seats} seats taken` : 'Seat count not set'}</small></span>
-          <span class="oz-tag oz-tag-${status === 'Available' ? 'success' : 'lilac'}">${esc(status === 'Available' ? 'Live now' : status)}</span></div>`).join('') || hepEmpty('No published deals yet.', 'badge-percent')}</div></section>
+          <span class="oz-tag oz-tag-${status === 'Available' ? 'success' : 'lilac'}">${esc(status === 'Available' ? 'Live now' : status)}</span>
+          <button type="button" class="oz-btn oz-btn-ghost oz-btn-sm" data-admin-edit-deal="${esc(d.id)}"><span>Edit</span></button></div>`).join('') || hepEmpty('No published deals yet.', 'badge-percent')}</div></section>
       <section class="oz-acard"><div class="oz-acard-head"><h2>KK League</h2><a class="oz-link" href="#/dashboard">Dashboard</a></div>
         <div class="oz-alist">${ranked.map(([k, v], i) => `<div class="oz-aline oz-aleague"><span class="oz-arank">${i + 1}</span><span><b data-no-i18n>${esc(D.COLLEGES.find(([c]) => c === k)?.[1] || k)}</b><span class="oz-abar"><i style="width:${Math.round(v / leagueMax * 100)}%"></i></span></span><small class="num">${n(v)} pts</small></div>`).join('') || hepEmpty('No college points yet.', 'trophy')}</div>
         <p class="oz-anote">Total points earned</p></section>
@@ -125,6 +127,7 @@ function setupHTML() {
       <button class="btn primary" id="init">Set up +Onz</button></div>`;
 }
 function overviewMount(root, app) {
+  bindAdminDealEditors(root,app,app._hepOverviewDeals||[]);
   bindMonth(root, app);
   if ($('#init', root)) $('#init', root).onclick = (e) => busy(e.currentTarget, async () => {
     try { await D.initProgramme(app.ctx, { studentDomains: $('#domains', root).value.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean) }); toast('Programme set up.'); app.rules = await D.getRules(app.ctx); app.render(); }
@@ -716,6 +719,7 @@ export const routes = {
   paynet: { title: 'PayNet list', render: paynetRender, mount: paynetMount },
   recon: { title: 'Reconciliation', render: reconRender, mount: reconMount },
   rewards: { title: 'Rewards and budget', render: rewardsRender, mount: rewardsMount },
+  deals: {title:'Live deals',render:adminDealsRender,mount:adminDealsMount,wide:true},
   campaigns: { title: 'Campus events', render: campaignsRender, mount: campaignsMount },
   kpis: { title: 'Money check results', render: kpisRender, mount: kpisMount },
   'stall-survey': { title: 'Merchant assessment', render: stallSurveyAdminRender, mount: stallSurveyAdminMount, wide: true },
