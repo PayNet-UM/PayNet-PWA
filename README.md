@@ -16,8 +16,8 @@ The code and settings still say `mpp` in places, such as `MPP_ADMIN_EMAILS` and 
 
 | | Production | Staging |
 |---|---|---|
-| **PWA** | https://umconnectproduction.web.app *(live after the first production release)* | https://umconnect-e455a.web.app |
-| **HEP admin** | https://umconnectproduction-admin.web.app *(live after the first production release)* | https://umconnect-e455a-admin.web.app |
+| **PWA** | https://addonz.my (also https://umconnectproduction.web.app) | https://umconnect-e455a.web.app |
+| **HEP admin** | https://umconnectproduction-admin.web.app | https://umconnect-e455a-admin.web.app |
 | **Git branch** | `main` | `development` |
 | **Firebase console** | https://console.firebase.google.com/project/umconnectproduction | https://console.firebase.google.com/project/umconnect-e455a |
 | **Database** | Production Firestore | Staging Firestore |
