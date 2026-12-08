@@ -226,7 +226,7 @@ export function start(app, { first = false, steps: pageSteps = null, onDone = nu
 const PAGE_KEY = (uid, page) => `onz-page-tour-v1:${page}:${uid}`;
 export const PAGE_TOURS = {
   leagues: () => [
-    { target: '#league-kk .oz-lg-summary', icon: 'trophy', title: 'Your KK', body: 'This is your college, its rank and its total points. Positive earned points add to it; welfare grants do not.' },
+    { target: '#league-kk .oz-lg-summary', icon: 'trophy', title: 'Your KK', body: 'This is your college (or the Off Campus team), its rank and its total points. Positive earned points add to it; welfare grants do not.' },
     { target: '#league-kk [data-board]', icon: 'chart-column', title: 'The leaderboard', body: 'See how your KK compares with the others. The KK with the most points wins prizes!' },
   ],
   // Merchants, the first time they open the (required) stall survey.

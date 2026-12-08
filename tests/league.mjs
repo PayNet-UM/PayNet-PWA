@@ -51,8 +51,8 @@ await check('deleted students are reconciled out of their college', async () => 
 });
 await check('merchants, off-campus accounts and invalid credit amounts do not inflate KK scores', async () => {
   assert.deepEqual(leagueContribution({ role: 'merchant', college: 'KK1', faculty: 'Faculty of Law' }, [{ delta: 500 }]), { college: '', faculty: '', earned: 0 });
-  assert.deepEqual(leagueContribution({ role: 'student', college: 'OFF' }, [{ delta: 500 }]), { college: '', faculty: '', earned: 0 });
-  assert.deepEqual(leagueContribution({ role: 'student', college: 'OFF', faculty: 'Faculty of Law' }, [{ delta: 500 }]), { college: '', faculty: 'Faculty of Law', earned: 500 });
+  assert.deepEqual(leagueContribution({ role: 'student', college: 'OFF' }, [{ delta: 500 }]), { college: 'OFF', faculty: '', earned: 500 });
+  assert.deepEqual(leagueContribution({ role: 'student', college: 'OFF', faculty: 'Faculty of Law' }, [{ delta: 500 }]), { college: 'OFF', faculty: 'Faculty of Law', earned: 500 });
   assert.equal(leagueContribution({ role: 'student', college: 'KK1' }, [{ delta: '100' }, { delta: -10 }, { delta: 5 }]).earned, 5);
 });
 await check('International House Apartment Jepun (IHAJ) counts in the KK League like a KK', async () => {
@@ -71,6 +71,7 @@ await check('Faculty League: earned points count for the faculty, and move with 
   await syncLeagueStudent(db, 'f'); await syncLeagueStudent(db, 'g');
   assert.equal(docs.get('stats/league').faculties['Faculty of Science'], 150);
   assert.equal(docs.get('stats/league').colleges.KK4, 120);
+  assert.equal(docs.get('stats/league').colleges.OFF, 30, 'off-campus points count for the Off Campus team');
   docs.get('users/f').faculty = 'Faculty of Law'; await syncLeagueStudent(db, 'f');
   assert.deepEqual(docs.get('stats/league').faculties, { 'Faculty of Science': 30, 'Faculty of Law': 120 });
   assert.equal(docs.get('stats/league').colleges.KK4, 120);
