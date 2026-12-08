@@ -938,7 +938,7 @@ async function leaguesRender(app, [section] = []) {
       ${refs ? '<p class="oz-lg-sub">The 10 students whose codes were used most.</p>' : ''}</header>
     <nav class="oz-seg oz-lg-tabs" aria-label="Leagues">${LEAGUE_TABS.map(([k, label]) =>
       `<a class="oz-seg-item" href="#/leagues/${k}" data-tab-board="${k}"${k === board ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
-    ${leagueBoard({ id: 'league-kk', noun: 'college', findLabel: 'Find my KK', mine: p.college && p.college !== 'OFF' ? p.college : '', mineCode: p.college, active: board === 'kk', guide: true, mascot: AV.collegeLionSVG(p.college && p.college !== 'OFF' ? p.college : '', { size: 120 }) })}
+    ${leagueBoard({ id: 'league-kk', noun: p.college === 'OFF' ? 'team' : 'college', findLabel: p.college === 'OFF' ? 'Find Off Campus' : 'Find my KK', mine: p.college || '', mineCode: kkCode(p.college), active: board === 'kk', guide: true, mascot: AV.collegeLionSVG(p.college || '', { size: 120 }) })}
     ${leagueBoard({ id: 'league-faculty', noun: 'faculty', findLabel: 'Find my faculty', mine: FACULTY_INFO[p.faculty] || p.faculty === 'Other' ? p.faculty : '', mineCode: facultyCode(p.faculty || ''), active: board === 'faculty', mascot: facultyArt(p.faculty) })}
     <section class="oz-lg-board oz-lg-refs" id="league-referrals" tabindex="-1" aria-labelledby="leagues-title"${refs ? '' : ' hidden'}>
       <ol class="oz-lg-ranks oz-lg-ref-list" id="referral-list" aria-label="Top referrers"><li class="oz-lg-row skeleton"></li></ol>
@@ -952,14 +952,17 @@ async function leaguesRender(app, [section] = []) {
   </div>`;
 }
 
+// How a KK League entry is labelled: the college code, or "Off Campus" for the off-campus team.
+const kkCode = (k) => (k === 'OFF' ? 'Off Campus' : k || '');
+
 function leagueRules(app, kind) {
   const kk = kind === 'kk';
   const el = sheet(`<div class="oz-lg-rules"><h2>${kk ? 'How the KK League is scored' : 'How the Faculty League is scored'}</h2>
     <ul>
-      <li>${kk ? 'Every point you earn adds to your residential college (KK).' : 'Your earned points also count for your faculty, whichever college you live in.'}</li>
+      <li>${kk ? 'Every point you earn adds to your residential college (KK). Students who live off campus score for the Off Campus team.' : 'Your earned points also count for your faculty, wherever you live.'}</li>
       <li>Positive earned points count, excluding welfare grants. Spending or donating never lowers a score.</li>
       <li>Deleted accounts no longer contribute.</li>
-      <li>${kk ? 'Every college is listed, including colleges with no points yet.' : 'Every faculty is listed, including faculties with no points yet.'}</li>
+      <li>${kk ? 'Every college and the Off Campus team are listed, including those with no points yet.' : 'Every faculty is listed, including faculties with no points yet.'}</li>
       <li>Entries with the same points share a rank.</li>
       <li>The server keeps the totals; this page updates by itself.</li>
       ${kk ? '<li>The KK with the most points wins prizes!</li>' : ''}
@@ -1058,12 +1061,13 @@ function leaguesMount(root, app, [section] = []) {
     if (row) { row.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); if (row.tabIndex === -1) row.focus({ preventScroll: true }); row.classList.add('is-found'); setTimeout(() => row.classList.remove('is-found'), 1600); }
   }; });
   $$('[data-totop]', root).forEach((b) => { b.onclick = () => { scrollTo({ top: 0, behavior: 'smooth' }); $('#leagues-title', root)?.focus?.({ preventScroll: true }); }; });
-  const colleges = D.COLLEGES.map(([k]) => k).filter((k) => k !== 'OFF');
-  const collegeName = (k) => D.COLLEGES.find(([c]) => c === k)?.[1] || k;
+  // Every residential college plus the Off Campus team.
+  const colleges = D.COLLEGES.map(([k]) => k);
+  const collegeName = (k) => (k === 'OFF' ? 'Off Campus' : D.COLLEGES.find(([c]) => c === k)?.[1] || k);
   const stop = D.watchStats(app.ctx, 'league', (s) => {
     if (!tourTried) { tourTried = true; setTimeout(() => { if (root.isConnected) Guide.startPageTour(app, 'leagues'); }, 350); }
     fillLeague($('#league-kk', root), s ? s.colleges || {} : null, { keys: colleges, mineKey: p.college, noun: 'college',
-      nameOf: (k) => k, codeOf: (k) => k, artOf: (k) => AV.collegeLionSVG(k, { size: 40 }), empty: 'No points earned yet. Get your KK started.' });
+      nameOf: kkCode, codeOf: kkCode, artOf: (k) => AV.collegeLionSVG(k, { size: 40 }), empty: 'No points earned yet. Get your KK started.' });
     $$('#league-kk .oz-lg-row', root).forEach((li) => li.setAttribute('aria-label', `${collegeName(li.dataset.key)}, ${li.querySelector('.oz-lg-pts').textContent}`));
     // Only real faculties are shown, so a made-up faculty name can never appear on the public board.
     const faculties = s ? Object.fromEntries(Object.entries(s.faculties || {}).filter(([k]) => facultyNames.has(k))) : null;
@@ -1417,7 +1421,7 @@ async function meRender(app, [page] = []) {
     <section class="oz-menu-section"><h2 class="oz-menu-title" id="lang-title">App language</h2>
       <div class="oz-menu-group oz-lang" role="group" aria-labelledby="lang-title" data-no-i18n>${languageRows()}</div></section></div>`;
   const refs = await D.myReferrals(app.ctx).catch(() => []);
-  const meta = [facultyShort(p.faculty), p.college && p.college !== 'OFF' ? p.college : '', `${n(p.points)} pts`].filter(Boolean);
+  const meta = [facultyShort(p.faculty), kkCode(p.college), `${n(p.points)} pts`].filter(Boolean);
   return `<div class="oz-me oz-me-hub"><h1 class="oz-page-title">Me</h1>
     <section class="me-card oz-me-id"><a href="#/avatar" class="me-avatar" aria-label="Customise Onzo">${AV.avatarSVG(myAvatar(app), { variant: 'head', size: 72, title: p.name })}</a>
       <div class="oz-me-id-text"><h2>${esc(p.name)}</h2><p>${meta.map((m, i) => `<span${i < meta.length - 1 ? ' data-no-i18n' : ''}>${esc(m)}</span>`).join(' · ')}</p></div></section>
