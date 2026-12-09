@@ -187,10 +187,11 @@ const BACKDROP_SKY = { sky: ['#8CC8FF', '#D8EEFF'], campus: ['#FFD27A', '#FFF1CF
 
 // Each residential college's colour in the KK League (Figma "Onzo · <colour>" in 08 · Leagues · Production 696:13575).
 export const COLLEGE_SKIN = { KK1: 'blue', KK2: 'red', KK3: 'orange', KK4: 'yellow', KK5: 'green', KK6: 'teal', KK7: 'purple',
-  KK8: 'pink', KK9: 'midnight', KK10: 'cocoa', KK11: 'aqua', KK12: 'plum', KK13: 'slate', IHAJ: 'lime' };
+  KK8: 'pink', KK9: 'midnight', KK10: 'cocoa', KK11: 'aqua', KK12: 'plum', KK13: 'slate', IHAJ: 'lime', OFF: 'fern' };
 // League-only colours: IHAJ shared KK1's blue, so it gets its own lime lion (recoloured from green; not a Wardrobe colour).
-const LEAGUE_SKINS = [['lime', 'Lime', null, ['#A8D62E', '#CDEB7C', '#E6F4BC', '#F4FBDD']]];
-/** A college's Sir Onz for the KK League. Off campus (no college) uses the standard blue lion. */
+// The Off Campus team gets the Fern lion (Figma "Front · Additional skins" 1604:18622), a skin no college uses.
+const LEAGUE_SKINS = [['lime', 'Lime', null, ['#A8D62E', '#CDEB7C', '#E6F4BC', '#F4FBDD']], ['fern', 'Fern', null, ['#89D45E', '#B7E69B', '#D9EFCD', '#EEF8E8']]];
+/** A college's Sir Onz for the KK League, including the Off Campus team; no college at all uses the standard blue lion. */
 export function collegeLionSVG(code, { size = 38 } = {}) {
   const skin = [...ONZ_SKINS, ...LEAGUE_SKINS].find((s) => s[0] === COLLEGE_SKIN[code]) || ONZ_SKINS[0];
   return lionSVG(skin[0], skin[3], { size, cls: 'oz-lg-lion' });

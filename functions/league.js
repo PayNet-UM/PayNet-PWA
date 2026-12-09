@@ -4,7 +4,8 @@
 // faculty (Faculty League). Students without a KK still count for their faculty.
 export function leagueContribution(profile, entries) {
   if (profile?.role !== 'student') return { college: '', faculty: '', earned: 0 };
-  const college = /^(?:KK(?:[1-9]|1[0-3])|IHAJ)$/.test(profile.college || '') ? profile.college : '';
+  // Off-campus students (OFF) play as their own Off Campus team.
+  const college = /^(?:KK(?:[1-9]|1[0-3])|IHAJ|OFF)$/.test(profile.college || '') ? profile.college : '';
   const faculty = typeof profile.faculty === 'string' && profile.faculty.trim().length > 1 && profile.faculty.length <= 100 ? profile.faculty.trim() : '';
   if (!college && !faculty) return { college: '', faculty: '', earned: 0 };
   return { college, faculty, earned: entries.reduce((sum, entry) =>

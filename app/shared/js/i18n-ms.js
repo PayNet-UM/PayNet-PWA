@@ -89,6 +89,12 @@ Overall standings|Kedudukan keseluruhan
 Scoring rules|Peraturan pemarkahan
 No college set|Kolej belum ditetapkan
 Find my KK|Cari KK saya
+Find Off Campus|Cari Luar Kampus
+Your team|Pasukan anda
+Every point you earn adds to your residential college (KK). Students who live off campus score for the Off Campus team.|Setiap mata yang anda kumpul ditambah kepada kolej kediaman (KK) anda. Pelajar yang tinggal di luar kampus mengumpul mata untuk pasukan Luar Kampus.
+Your earned points also count for your faculty, wherever you live.|Mata yang anda kumpul turut dikira untuk fakulti anda, di mana pun anda tinggal.
+Every college and the Off Campus team are listed, including those with no points yet.|Setiap kolej dan pasukan Luar Kampus disenaraikan, termasuk yang belum mempunyai mata.
+This is your college (or the Off Campus team), its rank and its total points. Positive earned points add to it; welfare grants do not.|Ini ialah kolej anda (atau pasukan Luar Kampus), kedudukannya dan jumlah matanya. Mata positif yang dikumpul menyumbang kepadanya; bantuan kebajikan tidak dikira.
 Find my faculty|Cari fakulti saya
 Add it in Me|Tambah di Saya
 Top three|Tiga teratas
