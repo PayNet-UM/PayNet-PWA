@@ -57,7 +57,7 @@ export const ONZ_SKINS = [
   ['green', 'Green', null, ['#5ED493', '#9BE6BB', '#CDEFDB', '#E8F8EE']],
   ['teal', 'Teal', 'Explorer', ['#5FD3DA', '#9CE6EA', '#CBEFF1', '#E6F8F9']],
   ['purple', 'Purple', 'Campus champion', ['#A57CFF', '#C9B0FF', '#E2D6FF', '#F1EBFF']],
-  ['pink', 'Pink', 'Legend', ['#FF8DBB', '#FFBCD7', '#FFD9E8', '#FFEDF4']],
+  ['pink', 'Pink', null, ['#FF8DBB', '#FFBCD7', '#FFD9E8', '#FFEDF4']], // free for everyone (team request, Dec 2026)
   ['midnight', 'Midnight', 'Legend', ['#4A507F', '#7279A8', '#C9CDE6', '#E3E6F5']],
   ['cocoa', 'Cocoa', null, ['#BF8864', '#D8AB88', '#EED3B8', '#F9EADB']],
   ['aqua', 'Aqua', null, ['#43BFDC', '#8EDBEA', '#BCEBF3', '#E0F6FA']],

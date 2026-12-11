@@ -153,4 +153,11 @@ await check('clients cannot forge league totals or inspect private contribution 
   await assert.rejects(sdk.getDoc(sdk.doc(a.db, 'leagueMembers', 'b')), { code: 'permission-denied' });
   await assert.rejects(sdk.setDoc(sdk.doc(admin.db, 'stats', 'league'), { colleges: { KK3: 999999 } }), { code: 'permission-denied' });
 });
+await check('Pink Sir Onz is free for every student; other level colours stay locked', async () => {
+  const { skinUnlocked } = await import('../app/client/js/avatar.js');
+  const levels = ['Starter', 'Regular', 'Explorer', 'Campus champion', 'Legend'];
+  assert.equal(skinUnlocked('pink', 'Starter', levels), true);
+  assert.equal(skinUnlocked('midnight', 'Starter', levels), false);
+  assert.equal(skinUnlocked('midnight', 'Legend', levels), true);
+});
 console.log(`\n${passed} passed, 0 failed`);
