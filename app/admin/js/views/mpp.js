@@ -516,15 +516,32 @@ function vouchersMount(root, app) {
 // ------------------------------------------------------------- students (people)
 let peopleQ = '';
 async function peopleRender(app) {
-  const users = (await D.listUsers(app.ctx)).filter((u) => u.role === 'student').sort((a, b) => (b.points || 0) - (a.points || 0)); app._pp = users;
+  const [all, referrals] = await Promise.all([D.listUsers(app.ctx), D.listReferrals(app.ctx).catch(() => [])]);
+  const users = all.filter((u) => u.role === 'student').sort((a, b) => (b.points || 0) - (a.points || 0)); app._pp = users;
+  // Top referrers: every friend who joined with the student's code, and how many of them have since qualified.
+  const counts = new Map();
+  for (const r of referrals) if (r.inviterUid) {
+    const c = counts.get(r.inviterUid) || { joined: 0, qualified: 0 };
+    c.joined += 1; if (r.qualified) c.qualified += 1; counts.set(r.inviterUid, c);
+  }
+  const byId = new Map(users.map((u) => [u.id, u]));
+  const top = [...counts].filter(([uid]) => byId.has(uid)).map(([uid, c]) => ({ u: byId.get(uid), ...c }))
+    .sort((a, b) => b.joined - a.joined || b.qualified - a.qualified || a.u.name.localeCompare(b.u.name)).slice(0, 10);
+  const referrersCard = `<section class="card pad-lg" style="margin-bottom:16px"><h2>Top referrers</h2><p class="muted">Students whose referral codes were used most. Qualified friends have gone on to earn points.</p>
+    ${top.length ? `<div class="table-wrap" style="margin-top:10px"><table class="data"><thead><tr><th class="r">#</th><th>Student</th><th>Username</th><th>College</th><th class="r">Friends joined</th><th class="r">Qualified</th><th></th></tr></thead><tbody>
+    ${top.map((t, i) => `<tr><td class="r num">${i + 1}</td><td><b data-no-i18n>${esc(t.u.name)}</b><br><span class="faint" data-no-i18n>${esc(t.u.email)} · ${esc(t.u.matric || '')}</span></td>
+      <td data-no-i18n>${t.u.username ? '@' + esc(t.u.username) : '<span class="faint">—</span>'}</td><td>${esc(t.u.college || '')}</td>
+      <td class="r num">${n(t.joined)}</td><td class="r num">${n(t.qualified)}</td><td class="r"><button class="btn small ghost" data-find="${esc(t.u.email || t.u.name)}">Find in list</button></td></tr>`).join('')}
+    </tbody></table></div>` : '<p class="faint" style="margin-top:8px">No one has joined with a referral code yet.</p>'}</section>`;
   return `${hepHeading('Students', `${users.length} signed up. Adjust points to correct mistakes; every change is recorded with your note.`, 'users')}
-    <input type="search" id="pq" placeholder="Search name, email or matric" value="${esc(peopleQ)}"><div class="card" style="margin-top:12px"><div class="table-wrap"><table class="data"><thead><tr><th>Student</th><th>College</th><th class="r">Points</th><th>Joined</th><th></th></tr></thead><tbody id="pt"></tbody></table></div></div>
+    ${referrersCard}
+    <input type="search" id="pq" placeholder="Search name, @username, email or matric" value="${esc(peopleQ)}"><div class="card" style="margin-top:12px"><div class="table-wrap"><table class="data"><thead><tr><th>Student</th><th>College</th><th class="r">Points</th><th>Joined</th><th></th></tr></thead><tbody id="pt"></tbody></table></div></div>
     <section class="card pad-lg" style="margin-top:16px"><h2>Matric number claimed by the wrong person?</h2><p class="muted">Check their student ID first, then release the number so the real student can sign up. Block the other account if needed.</p><form id="rel" class="row" style="margin-top:10px;gap:8px"><input name="m" required minlength="5" placeholder="Matric number" aria-label="Matric number to release"><button class="btn small">Release</button></form></section>`;
 }
 function peopleMount(root, app) {
   const draw = () => {
-    const q = peopleQ.toLowerCase();
-    $('#pt', root).innerHTML = app._pp.filter((u) => `${u.name} ${u.email} ${(u.linkedEmails || []).join(' ')} ${u.matric}`.toLowerCase().includes(q)).slice(0, 200).map((u) => `<tr><td><b>${esc(u.name)}</b><br><span class="faint">${esc(u.email)} · ${esc(u.matric || '')}</span>${(u.linkedEmails || []).filter((e) => e !== u.email).length ? `<br><span class="faint">Also signs in with ${esc((u.linkedEmails || []).filter((e) => e !== u.email).join(', '))}</span>` : ''}</td>
+    const q = peopleQ.trim().toLowerCase();
+    $('#pt', root).innerHTML = app._pp.filter((u) => `${u.name} ${u.email} ${(u.linkedEmails || []).join(' ')} ${u.matric} ${u.username ? '@' + u.username : ''}`.toLowerCase().includes(q)).slice(0, 200).map((u) => `<tr><td><b>${esc(u.name)}</b>${u.username ? ` <span class="faint" data-no-i18n>@${esc(u.username)}</span>` : ''}<br><span class="faint">${esc(u.email)} · ${esc(u.matric || '')}</span>${(u.linkedEmails || []).filter((e) => e !== u.email).length ? `<br><span class="faint">Also signs in with ${esc((u.linkedEmails || []).filter((e) => e !== u.email).join(', '))}</span>` : ''}</td>
       <td>${esc(u.college)}</td><td class="r num">${n(u.points)}</td><td>${fmtDate(u.createdAt)}</td><td class="r"><button class="btn small" data-adj="${esc(u.id)}">Adjust</button> <button class="btn small ghost" data-col="${esc(u.id)}">Change college or faculty</button> <button class="btn small ghost" data-block="${esc(u.id)}">${u.disabled ? 'Unblock' : 'Block'}</button> <button class="btn small warn" data-del="${esc(u.id)}">Delete account</button>${u.disabled ? ' <span class="badge bad">Blocked</span>' : ''}</td></tr>`).join('') || '<tr><td colspan="5" class="faint">No students match.</td></tr>';
     // HEP deletes a student's account (e.g. a duplicate made with the wrong email). The rules check the typed matric number.
     $$('[data-del]', root).forEach((b) => {
@@ -580,6 +597,8 @@ function peopleMount(root, app) {
     });
   };
   $('#pq', root).oninput = (e) => { peopleQ = e.target.value; draw(); }; draw();
+  // "Find in list" on a top referrer filters the student list to them, for points and account actions.
+  $$('[data-find]', root).forEach((b) => { b.onclick = () => { const s = $('#pq', root); s.value = peopleQ = b.dataset.find; draw(); s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; });
   $('#rel', root).onsubmit = (e) => { e.preventDefault(); const m = e.target.m.value.trim(); if (!confirm(tr(`Release matric number ${m}?`))) return; busy($('button', e.target), async () => { try { await D.releaseMatric(app.ctx, m); e.target.reset(); toast('Matric number released.'); } catch (err) { toast(errText(err), true); } }); };
 }
 
