@@ -485,48 +485,37 @@ export function renderOnboarding(app, done) {
   const merchantsOpen = D.featureOn(app.rules, 'merchantSignup');
   const looksStudent = !merchantsOpen || /@((siswa\.)?um\.edu\.my|gmail\.com|googlemail\.com)$/i.test(email);
   frame(app, `<ol class="ob-steps" aria-label="Getting started"><li class="done">${icon('check')}<span>Sign in</span></li><li class="on" aria-current="step"><b>2</b><span>Your profile</span></li><li><b>3</b><span>Quick tour</span></li></ol>
-    <div><h1>Set up your profile</h1><p class="lede">Signed in as ${esc(email)}. One quick step, then we’ll show you around.</p>
-      <p class="notice ob-email-tip" role="note">${icon('info')}<span><b>Use the email you’ll keep.</b> Your siswa email is best. Each matric number can have only one account, and you can add more emails later on the Me page.</span></p>
-      <button class="btn ghost small" type="button" id="ob-have-account">I already have an account with another email</button></div>
-    <form id="ob" class="stack">
+    <div class="ob-head"><h1>Set up your profile</h1><p class="lede">Signed in as <b>${esc(email)}</b></p></div>
+    <form id="ob" class="ob-form">
       <div class="role-pick">
         <label><input type="radio" name="role" value="student" ${looksStudent ? 'checked' : ''}><span class="tile-icon">${icon('graduation-cap')}</span>
-          <span><b>I’m a student</b><br><span class="faint">Join campus events, learn and collect rewards</span></span></label>
+          <span><b>I’m a student</b><br><span class="faint">Events, lessons and rewards</span></span></label>
         ${merchantsOpen ? `<label><input type="radio" name="role" value="merchant" ${looksStudent ? '' : 'checked'}><span class="tile-icon orange">${icon('store')}</span>
-          <span><b>I run a business or stall</b><br><span class="faint">Join the campus map so students can find and visit you</span></span></label>` : ''}
+          <span><b>I run a business or stall</b><br><span class="faint">Put your stall on the campus map</span></span></label>` : ''}
       </div>
-      <label class="field">Your full name<input name="name" required minlength="2" maxlength="100" autocomplete="name" value="${esc(app.user.displayName || '')}"></label>
-      <div id="student-fields" class="stack">
-        <label class="field">Matric number<input name="matric" autocomplete="off" placeholder="e.g. 23001234" pattern="[A-Za-z0-9]{5,15}" title="Letters and numbers only"><small>One account per matric number. You can’t change it later, so check it.</small></label>
+      <label class="field">Full name<input name="name" required minlength="2" maxlength="100" autocomplete="name" value="${esc(app.user.displayName || '')}"></label>
+      <div id="student-fields" class="ob-form">
+        <label class="field">Matric number<input name="matric" autocomplete="off" placeholder="e.g. 23001234" pattern="[A-Za-z0-9]{5,15}" title="Letters and numbers only"></label>
         <label class="field">Residential college<select name="college" aria-describedby="college-warn"><option value="" selected disabled>Choose your college</option>${D.COLLEGES.map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label>
-        <label class="field">Faculty<select name="faculty" aria-describedby="college-warn"><option value="" selected disabled>Choose your faculty</option>${D.FACULTIES.map((f) => `<option>${esc(f)}</option>`).join('')}</select></label>
-        <div class="notice warn" id="college-warn" role="note">${icon('lock')}<span><b>You can’t change your college or faculty later.</b> Your points count towards them in the KK League and Faculty League, so check you’ve picked the right ones.</span></div>
-        <label class="field">How did you hear about +Onz? <span class="faint">(optional)</span><select name="heardFrom"><option value="">Choose one</option>${HEARD_FROM.map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label>
-        <label class="field hidden" id="ob-heard-other">Which one? <span class="faint">(optional)</span><input name="heardFromOther" maxlength="60" placeholder="e.g. the influencer’s name or the event"></label>
-        <fieldset class="field ob-referral"><legend>Are you signing up with a friend’s referral code?</legend>
-          <div class="row ob-referral-pick"><label class="check"><input type="radio" name="hasReferral" value="no" checked> No</label>
-            <label class="check"><input type="radio" name="hasReferral" value="yes"> Yes</label></div>
-          <label class="field hidden" id="ob-referral-code">Referral code<input name="referral" autocomplete="off" autocapitalize="characters" maxlength="24" placeholder="e.g. AINA-7K2Q" spellcheck="false"></label>
-          <small>You can only enter a referral code now, while signing up. It also sends your friend a friend request.</small></fieldset>
+        <label class="field">Faculty<select name="faculty" aria-describedby="college-warn"><option value="" selected disabled>Choose your faculty</option>${D.FACULTIES.map((f) => `<option>${esc(f)}</option>`).join('')}</select>
+          <small class="ob-lock" id="college-warn">${icon('lock')}<span>You can’t change your college or faculty later.</span></small></label>
+        <label class="field">How did you hear about +Onz? (optional)<select name="heardFrom"><option value="">Choose one</option>${HEARD_FROM.map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label>
+        <label class="field hidden" id="ob-heard-other">Which one? (optional)<input name="heardFromOther" maxlength="60" placeholder="e.g. the influencer’s name or the event"></label>
+        <label class="field" id="ob-referral-code">Referral code (optional)<input name="referral" autocomplete="off" autocapitalize="characters" maxlength="24" placeholder="e.g. AINA-7K2Q" spellcheck="false"></label>
       </div>
-      <div class="terms-box">
-        <p><b>Before you continue</b><br><span class="faint">+Onz keeps your name and email (students also give their matric number, college and faculty) and your activity in the app (points, lessons, vouchers and requests), to run this campus programme. Admin team members can see it; businesses only see your name on vouchers you redeem with them. Details below.</span></p>
-        <button class="btn small" type="button" id="ob-terms">Read the Terms of Use and Privacy Notice</button>
-        <label class="check"><input type="checkbox" name="terms" required> I have read and agree to the +Onz Terms of Use and Privacy Notice.</label>
-      </div>
-      <button class="btn primary block" type="submit">Continue</button>
-      <button class="btn ghost block" type="button" id="out">Sign out</button>
-    </form>`);
+      <label class="check ob-agree"><input type="checkbox" name="terms" required><span>I agree to the <button class="link" type="button" id="ob-terms">Terms of Use and Privacy Notice</button></span></label>
+      <button class="btn primary block ob-submit" type="submit">Continue</button>
+    </form>`,
+    `<div class="ob-alt"><button class="link" type="button" id="ob-have-account">I already have an account</button><span aria-hidden="true">·</span><button class="link" type="button" id="out">Sign out</button></div>`);
   const f = $('#ob');
   const sync = () => {
-    const student = f.role.value === 'student', referral = student && f.hasReferral.value === 'yes';
+    const student = f.role.value === 'student';
     $('#student-fields').classList.toggle('hidden', !student); f.matric.required = student; f.college.required = student; f.faculty.required = student;
-    $('#ob-referral-code').classList.toggle('hidden', !referral); f.referral.required = referral;
     $('#ob-heard-other').classList.toggle('hidden', !['kol', 'event', 'other'].includes(f.heardFrom.value));
   };
-  $$('input[name=role], input[name=hasReferral]', f).forEach((r) => { r.onchange = sync; }); f.heardFrom.onchange = sync; sync();
+  $$('input[name=role]', f).forEach((r) => { r.onchange = sync; }); f.heardFrom.onchange = sync; sync();
   $('#out').onclick = () => app.backend.sdk.signOut(app.backend.auth);
-  $('#ob-terms').onclick = () => termsSheet();
+  $('#ob-terms').onclick = (e) => { e.preventDefault(); termsSheet(); };
   $('#ob-have-account').onclick = () => haveAccountSheet(app, false);
   f.onsubmit = (e) => {
     e.preventDefault();
@@ -535,7 +524,7 @@ export function renderOnboarding(app, done) {
       try {
         const res = await D.createProfile(app.ctx, role === 'student'
           ? { role, name: f.name.value, matric: f.matric.value.trim(), college: f.college.value, faculty: f.faculty.value,
-            referralCode: f.hasReferral.value === 'yes' ? f.referral.value.trim() : '',
+            referralCode: f.referral.value.trim(),
             source: getSource(safeStorage()), heardFrom: f.heardFrom.value, heardFromOther: ['kol', 'event', 'other'].includes(f.heardFrom.value) ? f.heardFromOther.value : '' }
           : { role, name: f.name.value });
         if (res?.referralFailed) toast('Your account is ready, but the referral code couldn’t be added.', true);
@@ -543,7 +532,7 @@ export function renderOnboarding(app, done) {
       } catch (err) {
         if (err.notReady) toast('+Onz isn’t open for students yet. The Admin team needs to sign in once to set it up.', true);
         else if (err.badMatric) toast('Enter your matric number using letters and numbers only (5–15 characters).', true);
-        else if (err.badReferral) toast('That referral code doesn’t exist. Check it with your friend, or choose No.', true);
+        else if (err.badReferral) toast('That referral code doesn’t exist. Check it with your friend, or leave it blank.', true);
         else if (err.matricTaken) haveAccountSheet(app, true);
         else if (err.code === 'permission-denied' && role === 'student')
           toast('This email can’t join as a student. Use your Gmail or UM email, or ask the Admin team to add you as a tester.', true);
@@ -561,8 +550,7 @@ function safeStorage() { try { return window.localStorage; } catch { return { ge
 function haveAccountSheet(app, matricTaken) {
   const el = sheet(`<h2>${matricTaken ? 'That matric number already has an account' : 'Already have an account?'}</h2>
     ${matricTaken ? '<p class="muted">It was probably you, with a different email.</p>' : ''}
-    <p class="muted">Sign in with the email you used before. Then go to the Me page and tap “Add another Google account” to add this email to the same account.</p>
-    <p class="faint" style="margin-top:8px">We’ll remove this new, empty sign-in so the email can be added. Nothing else is deleted.</p>
+    <p class="muted">Sign in with the email you used before, then add this one on the Me page.</p>
     <button class="btn primary block" id="hac-go" style="margin-top:14px">Remove this sign-in and go back</button>
     ${matricTaken ? '<p class="faint" style="margin-top:10px">If it wasn’t you, contact the Admin team with your student ID.</p>' : ''}`);
   $('#hac-go', el).onclick = (e) => busy(e.currentTarget, async () => {

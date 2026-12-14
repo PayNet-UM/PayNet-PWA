@@ -3496,6 +3496,16 @@ Sign in with that email once more, then tap “I already have an account” agai
 Use the email you’ll keep.|Gunakan e-mel yang akan anda kekalkan.
 Your siswa email is best. Each matric number can have only one account, and you can add more emails later on the Me page.|E-mel siswa anda paling sesuai. Setiap nombor matrik hanya boleh mempunyai satu akaun, dan anda boleh menambah e-mel lain kemudian di halaman Saya.
 I already have an account with another email|Saya sudah mempunyai akaun dengan e-mel lain
+I already have an account|Saya sudah mempunyai akaun
+Signed in as|Log masuk sebagai
+Events, lessons and rewards|Acara, pelajaran dan ganjaran
+Put your stall on the campus map|Letakkan gerai anda di peta kampus
+Full name|Nama penuh
+How did you hear about +Onz? (optional)|Bagaimana anda mengetahui tentang +Onz? (pilihan)
+Which one? (optional)|Yang mana? (pilihan)
+Referral code (optional)|Kod rujukan (pilihan)
+I agree to the|Saya bersetuju dengan
+That referral code doesn’t exist. Check it with your friend, or leave it blank.|Kod rujukan itu tidak wujud. Semak dengan rakan anda, atau biarkan kosong.
 That matric number already has an account|Nombor matrik itu sudah mempunyai akaun
 Already have an account?|Sudah mempunyai akaun?
 It was probably you, with a different email.|Mungkin itu anda, dengan e-mel yang berbeza.

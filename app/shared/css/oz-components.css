@@ -158,7 +158,7 @@ a.oz-row:active { background:var(--oz-bg-subtle); scale:.99; }
 .oz-hero-hit:focus-visible { outline:2px solid var(--oz-lime-500); outline-offset:-4px; }
 @media (hover:hover) { .oz-hero:has(.oz-hero-hit:hover) .h-wave { filter:brightness(1.04); } }
 .oz-hero-art > img, .oz-hero-art > span, .oz-hero-art span, .oz-hero-art img, .oz-hero-art i { position:absolute; display:block; }
-.oz-hero-art .h-ring { right:-23px; top:22px; width:171px; height:171px; border-radius:50%; background:var(--oz-blue-600); }
+.oz-hero-art .h-ring { right:-23px; top:22px; width:171px; height:171px; border-radius:50%; background:var(--oz-lime-100); }
 .oz-hero-art .h-halo { right:-19.44px; top:25.56px; width:163.875px; height:163.875px; border-radius:50%; background:var(--oz-lime-100); }
 .oz-hero-art .h-pose { right:-174.67px; top:-32px; width:370.667px; height:401.167px; display:flex; align-items:center; justify-content:center; }
 .oz-hero-art .h-wave { position:relative; width:289.761px; height:334.247px; transform:rotate(-16deg); }
@@ -186,7 +186,7 @@ a.oz-row:active { background:var(--oz-bg-subtle); scale:.99; }
    or while the app is hidden; none at all under reduced motion. */
 .oz-hero-art.is-alive .h-eye { transform-origin:50% 50%; animation:oz-hero-blink 5.5s ease-in-out infinite; }
 .oz-hero-art.is-alive .h-eye-r { animation-delay:.03s; }
-.oz-hero-art.is-alive .h-lion { transform-origin:50% 100%; animation:oz-hero-breathe 4s ease-in-out infinite alternate; }
+.oz-hero-art.is-alive .h-lion { transform-origin:50% 50%; animation:oz-hero-breathe 4s ease-in-out infinite alternate; }
 .oz-hero-art.is-alive .h-tail-tuft { transform-origin:0% 100%; animation:oz-hero-tail 2.4s ease-in-out infinite alternate; }
 .oz-hero-art.is-idle-paused .h-eye, .oz-hero-art.is-idle-paused .h-lion, .oz-hero-art.is-idle-paused .h-tail-tuft { animation-play-state:paused; }
 @keyframes oz-hero-blink { 0%, 94%, 100% { transform:scaleY(1); } 96.5% { transform:scaleY(.1); } }
@@ -315,6 +315,27 @@ dialog.sheet :is(.oz-sheet-center, .oz-friend-sheet, .av-unlock) :is(h2, h3) { p
 .oz-auth-terms .link { padding:0; border:0; background:none; font:inherit; color:inherit; text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
 .oz-auth .auth-info-links { display:flex; align-items:center; gap:var(--oz-space-4); margin:0; font:500 12px/16px var(--oz-font-ui); color:var(--oz-text-secondary); }
 .oz-auth .auth-info-links a { display:inline-flex; align-items:center; min-height:44px; color:var(--oz-text-primary); text-decoration:none; }
+/* Profile set-up (sign-up step 2). Mobbin: Instagram, Zip, Stake, talabat. One column, no helper boxes,
+   optional referral as a plain field, one terms line above a full-width Continue, secondary actions centred below. */
+.oz-auth .ob-steps { margin:0 0 var(--oz-space-2); flex-wrap:wrap; row-gap:var(--oz-space-2); }
+.oz-auth .ob-steps span { white-space:nowrap; }
+.oz-auth .ob-steps li.done .ic { background:var(--oz-success); color:#fff; }
+.oz-auth .ob-head h1 { margin:0; font:800 28px/34px var(--oz-font-display); color:var(--oz-text-primary); text-wrap:balance; }
+.oz-auth .ob-head .lede { margin:var(--oz-space-2) 0 0; font:400 15px/22px var(--oz-font-ui); color:var(--oz-text-secondary); overflow-wrap:anywhere; }
+.oz-auth .ob-head .lede b { font-weight:600; color:var(--oz-text-primary); }
+.oz-auth .ob-form { display:flex; flex-direction:column; gap:var(--oz-space-4); }
+.oz-auth .ob-form.hidden { display:none; }
+.oz-auth .ob-form .role-pick label { padding:var(--oz-space-4); }
+.oz-auth .ob-form .role-pick .faint { font:400 13px/18px var(--oz-font-ui); }
+.oz-auth .ob-lock { display:flex; align-items:center; gap:var(--oz-space-2); font:500 12px/16px var(--oz-font-ui); color:var(--oz-text-secondary); }
+.oz-auth .ob-lock .ic { width:14px; height:14px; flex:none; }
+.oz-auth .ob-agree { align-items:center; gap:var(--oz-space-3); padding:0; margin-top:var(--oz-space-2); font:400 14px/20px var(--oz-font-ui); color:var(--oz-text-primary); }
+.oz-auth .ob-agree input { margin:0; }
+.oz-auth .ob-agree .link, .oz-auth .ob-alt .link { padding:0; border:0; background:none; font:inherit; cursor:pointer; }
+.oz-auth .ob-agree .link { display:inline; min-height:0; color:var(--oz-blue-700); font-weight:600; text-decoration:none; }
+.oz-auth .ob-submit { width:100%; min-height:52px; }
+.oz-auth .ob-alt { display:flex; align-items:center; justify-content:center; gap:var(--oz-space-3); font:600 14px/20px var(--oz-font-ui); color:var(--oz-text-secondary); }
+.oz-auth .ob-alt .link { display:inline-flex; align-items:center; min-height:44px; color:var(--oz-blue-700); text-decoration:none; }
 .oz-auth-org { margin:var(--oz-space-1) 0 0; padding-top:var(--oz-space-3); border-top:1px solid var(--oz-border); width:100%; font:500 12px/16px var(--oz-font-ui); color:var(--oz-text-secondary); text-wrap:balance; }
 
 /* ---------------------------------------------------------------- Micro-interactions, round 6 (shared by both sites) */
