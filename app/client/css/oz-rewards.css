@@ -65,7 +65,7 @@
 .oz-page-head { position:relative; display:flex; align-items:center; justify-content:center; min-height:56px; margin:0 calc(var(--oz-space-4) * -1);
   padding:0 var(--oz-space-4); background:var(--oz-bg-surface); border-bottom:1px solid var(--oz-border); }
 .oz-page-head-title { margin:0; font:600 18px/24px var(--oz-font-ui); color:var(--oz-text-primary); }
-.oz-back { position:absolute; left:var(--oz-space-4); top:50%; transform:translateY(-50%); display:inline-flex; align-items:center; gap:3px; min-height:var(--oz-touch);
+.oz-back { position:absolute; left:var(--oz-space-4); top:50%; transform:translateY(-50%); display:inline-flex; align-items:center; gap:var(--oz-space-1); min-height:var(--oz-touch);
   color:var(--oz-nav-active); font:600 14px/20px var(--oz-font-ui); text-decoration:none; }
 .oz-back .oz-ic { width:24px; height:24px; }
 .oz-back:focus-visible { outline:2px solid var(--oz-focus-ring); outline-offset:2px; }
@@ -91,7 +91,7 @@
 .oz-streak-day strong { font-weight:inherit; }
 .oz-streak .streak-bonus { display:inline-flex; align-items:center; gap:4px; min-height:32px; padding:0 var(--oz-space-3); border-radius:var(--oz-radius-md);
   background:var(--oz-lime-500); color:var(--oz-text-on-accent); font:700 13px/16px var(--oz-font-ui); white-space:nowrap; }
-.oz-streak .streak-bonus-progress { height:8px; border-radius:4px; background:var(--oz-streak-track); overflow:hidden; }
+.oz-streak .streak-bonus-progress { margin:var(--oz-space-2) 0 0; height:8px; border-radius:4px; background:var(--oz-streak-track); overflow:hidden; }
 .oz-streak .streak-bonus-progress span { display:block; height:100%; border-radius:4px; background:var(--oz-streak-fill); }
 .oz-streak-count { margin:0; font:500 11px/14px var(--oz-font-ui); color:var(--oz-streak-muted-text); }
 
@@ -220,7 +220,7 @@
 .oz-pguide { display:flex; flex-direction:column; gap:var(--oz-space-4); }
 .oz-pg-head { display:flex; flex-direction:column; align-items:flex-start; gap:var(--oz-space-2); }
 .oz-pg-head .oz-page-title { margin:0; }
-.oz-pg-back { display:inline-flex; align-items:center; gap:3px; min-height:var(--oz-touch); margin:calc(var(--oz-space-2) * -1) 0 calc(var(--oz-space-2) * -1) -6px;
+.oz-pg-back { display:inline-flex; align-items:center; gap:var(--oz-space-1); min-height:var(--oz-touch); margin:calc(var(--oz-space-2) * -1) 0 calc(var(--oz-space-2) * -1) -6px;
   color:var(--oz-nav-active); font:600 14px/20px var(--oz-font-ui); text-decoration:none; }
 .oz-pg-lede { margin:0; font:400 14px/20px var(--oz-font-ui); color:var(--oz-text-secondary); }
 .oz-pg-grid, .oz-pg-main, .oz-pg-side { display:flex; flex-direction:column; gap:var(--oz-space-4); }
@@ -357,7 +357,7 @@ a.oz-pg-row:active { background:var(--oz-bg-subtle); }
    (title → price → stock caption) with a compact Swap aligned to the price row. */
 .oz-balance-value { display:flex; align-items:center; gap:var(--oz-space-2); font:800 32px/40px var(--oz-font-display); color:var(--oz-blue-700); }
 .oz-balance-value .oz-plus { scale:1.4; margin-inline:var(--oz-space-1); }
-.oz-balance-unit { align-self:flex-end; margin-bottom:6px; font:600 14px/20px var(--oz-font-ui); color:var(--oz-text-secondary); }
+.oz-balance-unit { align-self:flex-end; margin-bottom:var(--oz-space-2); font:600 14px/20px var(--oz-font-ui); color:var(--oz-text-secondary); }
 .oz-voucher-value { min-width:88px; padding:var(--oz-space-4) var(--oz-space-3); }
 .oz-voucher-foot { flex-wrap:nowrap; align-items:flex-end; }
 .oz-voucher-meta { flex-direction:column; align-items:flex-start; gap:0; min-width:0; }

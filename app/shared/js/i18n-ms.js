@@ -45,6 +45,22 @@ Scarves|Selendang
 Backgrounds|Latar
 Round glasses|Cermin mata bulat
 Campus scarf|Selendang kampus
+Study squares|Cermin mata segi empat
+Plus specs|Cermin mata plus
+Half-moons|Separuh bulan
+Lab goggles|Gogal makmal
+Payday shades|Cermin mata hitam gaji
+Monocle|Monokel
+Bow tie|Tali leher kupu-kupu
+Matric lanyard|Tali kad matrik
+Neck headphones|Fon kepala di leher
+Kembara neckerchief|Skarf Kembara
+Sampul pendant|Loket sampul
+Flower garland|Kalungan bunga
+Champion ribbon|Reben juara
+Menara KL|Menara KL
+Penang Bridge|Jambatan Pulau Pinang
+Petronas Towers|Menara Berkembar Petronas
 Sky|Langit
 Campus|Kampus
 Night|Malam
@@ -2575,6 +2591,20 @@ Delete my account|Padam akaun saya
 Close my account|Tutup akaun saya
 Close my business account|Tutup akaun perniagaan saya
 Back|Kembali
+What’s on|Atur cara
+Tabung beanie|Beanie tabung
+Propeller beanie|Beanie kipas
+Bucket hat|Topi baldi
+Sou’wester|Topi hujan
+Hard hat|Topi keledar
+Deal hunter|Pemburu tawaran
+Top hat|Topi tinggi
+Lion dance head|Kepala tarian singa
+About this event|Tentang acara ini
+Who it’s for|Untuk siapa
+What to bring|Apa perlu dibawa
+How to join|Cara menyertai
+Add a section|Tambah bahagian
 Party hat|Topi parti
 KK headband|Ikat kepala KK
 Stoke the flame|Marakkan api

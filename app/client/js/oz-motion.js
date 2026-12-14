@@ -174,6 +174,12 @@ export function springBack(el, from, velocity = 0, { axis = 'x', duration = .5 }
 /** Resistance that grows the further you pull (iOS rubber band): small pulls track the finger, long pulls barely move. */
 export const rubber = (dx, size) => Math.sign(dx) * (1 - 1 / ((Math.abs(dx) * .55) / size + 1)) * size;
 /** Wrong answer: shake the field as well as turning it red (360 ms, decaying). */
+/** Haptic pairing (Android Chrome; iPhones do not let websites vibrate). tick = a choice snapped into place,
+ *  locked = a soft double knock, success = saved. Short and quiet; never on a timer. */
+const HAPTICS = { tick: 8, locked: [10, 50, 10], success: [12, 60, 24] };
+export function haptic(kind = 'tick') {
+  try { navigator.vibrate?.(HAPTICS[kind] || HAPTICS.tick); } catch { /* not allowed */ }
+}
 export function shake(el) {
   if (!can() || reduced()) return;
   el.animate([0, -10, 10, -6, 6, -3, 0].map((x) => ({ translate: `${x}px 0` })), { duration: 360, easing: 'ease-out' });

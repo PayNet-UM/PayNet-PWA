@@ -638,9 +638,9 @@ async function rewardsRender(app) {
     <section class="oz-rewards-earn"><h2 class="oz-rewards-side-title">Earn more points</h2>
       ${pointsSummaryHTML(app)}
       ${ozListRow({ title: 'Daily check-in streak', sub: `${D.dailyStreak(app.appDays).current} ${D.dailyStreak(app.appDays).current === 1 ? 'day running' : 'days running'} · +${n(pointsRules(app.rules).streakBonus)} pts every 7 days`, iconName: 'streak', href: '#/rewards/streak' })}
-      ${live ? ozListRow({ title: 'Earn with live deals', sub: `+${n(app.rules.liveDealPoints)} pts per eligible deal`, iconName: 'stall', href: '#/explore/deals' }) : ''}</section>
+      ${live ? ozListRow({ title: 'Earn with live deals', sub: `+${n(app.rules.liveDealPoints)} pts per eligible deal`, iconName: 'stall', href: '#/explore/deals' }) : ''}
+      ${ozListRow({ title: 'Learn & Earn', sub: `+${n(app.rules.lessonBonus)} pts per lesson`, iconName: 'learn', href: '#/learn' })}</section>
     <div class="oz-rewards-more">
-      ${ozButton('Learn & Earn', { kind: 'ghost', href: '#/learn', block: true })}
       ${ozListRow({ title: 'Give to the welfare fund', sub: 'Points you donate support UM students in need.', iconName: 'fund', href: '#/community/fund', cls: 'reward-extra welfare-extra' })}
     </div></div>`;
 }
@@ -967,7 +967,7 @@ function leagueRules(app, kind) {
       <li>The server keeps the totals; this page updates by itself.</li>
       ${kk ? '<li>The KK with the most points wins prizes!</li>' : ''}
     </ul>
-    ${kk ? ozButton('Show me around', { kind: 'secondary', attr: { 'data-tour': '' } }) : ''}</div>`);
+    ${kk ? ozButton('Show me around', { kind: 'secondary', block: true, attr: { 'data-tour': '' } }) : ''}</div>`);
   const tour = $('[data-tour]', el);
   if (tour) tour.onclick = () => { closeSheet(); Guide.startPageTour(app, 'leagues', { replay: true }); };
 }
@@ -1203,11 +1203,20 @@ function communityMount(root, app, [section] = []) {
 // Backgrounds 783:2028, Unlock 696:13752; Web 929:35008). Two modes: Faculty looks (whole outfits) and Mix & match
 // (hats, eyewear, scarves, colours, backgrounds). Hats and colours unlock with levels; your own faculty's outfit is free;
 // nothing here is bought with points (the Onzo shop is not built).
-// Art placement inside a 108 px tile, copied from the frames: [left, top, width] in tile pixels.
-const HAT_TILE = { beanie: [5.39, 27.99, 97.22], cap: [3.31, 26.47, 92.28], mushroom: [8.81, 17.86, 88.61], grad: [14.23, 20.14, 79.55],
-  crown: [7.33, 18.57, 93.33], songkok: [4.7, 9.12, 98.59], party: [0.7, 27.1, 98.6], headband: [2.3, 21.6, 87.5] };
-const HAT_REACTION = { party: 'celebrate', crown: 'love', cap: 'wink', headband: 'wink' };
-const WEAR_TILE = { round: [-5.65, -47.51, 119.3], 'campus-scarf': [-8.96, -52.15, 125.93] };
+// Hat art placement inside a 108 px tile: [left, top, width] in tile pixels. Each hat's visible bounds (Figma 416:9993,
+// shadow excluded) are scaled to 70 px wide (at most 60 px tall) and centred, the rule the original frames used.
+const HAT_TILE = { beanie: [5.39, 27.99, 97.22], tabung: [5.39, 27.26, 97.22], propeller: [5.39, 27.02, 97.22], cap: [3.31, 26.48, 92.29], bucket: [12.82, 27.65, 82.35], souwester: [14.89, 28.58, 78.21],
+  hardhat: [6.7, 25.86, 94.59], grad: [14.23, 30.14, 79.55], dealhunter: [4.7, 23.44, 98.59], mushroom: [8.81, 27.86, 88.61], party: [4.7, 28.61, 98.59],
+  headband: [6.31, 25.56, 87.5], songkok: [4.7, 19.12, 98.59], tophat: [11.83, 27.43, 84.34], crown: [7.33, 28.57, 93.33], liondance: [6.7, 27.02, 94.59] };
+const HAT_REACTION = { party: 'celebrate', liondance: 'celebrate', crown: 'love', tophat: 'love', cap: 'wink', headband: 'wink', propeller: 'surprised', dealhunter: 'wink' };
+// Eyewear and neck tile art: [left, top, width] in a 108 px tile. Each piece's bounds on the Lion v2 canvas (Figma 416:9993)
+// are fitted into 68 x 30 px and centred at (54, 52): below the 30 px level pill, above a name of up to two lines.
+// Pieces centred on the chest keep Sir Onz's plus (it is the bow tie's knot, the ribbon's centre); the lanyard and pendant
+// hang to one side, so their tiles hide it (WEAR_SIDE, the #tile fragment) and are measured without it.
+const WEAR_TILE = { round: [-5.65, -20.18, 119.3], squares: [-5.65, -20.18, 119.3], plus: [-5.65, -20.18, 119.3], halfmoon: [-5.65, -29.12, 119.3], goggles: [-5.65, -20.18, 119.3], shades: [-5.65, -20.18, 119.3], monocle: [-3.65, -8.67, 89.55],
+  'campus-scarf': [6.38, -38.24, 95.24], bowtie: [-35.47, -107.26, 178.95], lanyard: [8.4, -64.4, 120], headphones: [-8.96, -58.81, 125.93],
+  neckerchief: [-1.56, -51.33, 111.11], pendant: [7.04, -73.22, 130.43], garland: [8.82, -28.24, 90.36], ribbon: [-21, -81.5, 150] };
+const WEAR_SIDE = new Set(['lanyard', 'pendant']);
 const WARDROBE_CATEGORIES = [
   ['av-hats', 'Hats', '<img src="assets/onz/hats/beanie.svg" alt="" class="av-ci-hat">'],
   ['av-eyewear', 'Eyewear', '<img src="assets/onz/eyewear/round.svg" alt="" class="av-ci-eye">'],
@@ -1255,7 +1264,7 @@ function avatarMount(root, app) {
   const WEAR_KEYS = { look: AV.LOOKS, eyewear: AV.EYEWEAR, neck: AV.NECKWEAR, backdrop: AV.BACKDROPS };
   const current = (k) => (WEAR_KEYS[k] ? a.wear[k] : a[k]);
   const isLocked = (k, id) => (k === 'hat' ? !AV.hatUnlocked(id, lvl, LEVEL_NAMES) : k === 'onz' ? !AV.skinUnlocked(id, lvl, LEVEL_NAMES)
-    : k === 'look' ? !AV.lookUnlocked(id, faculty) : false);
+    : k === 'look' ? !AV.lookUnlocked(id, faculty) : WEAR_KEYS[k] ? !AV.wearUnlocked(k, id, lvl, LEVEL_NAMES) : false);
   // Tiles: hats show the hat; colours that colour's Onzo; eyewear and scarves the item; backgrounds the scene;
   // faculty looks your Onzo wearing the outfit. Locked items name the level (or "Coming soon") that unlocks them.
   const tile = (k, item) => {
@@ -1263,7 +1272,7 @@ function avatarMount(root, app) {
     let art = '', label = '', chip = '';
     if (k === 'hat') { const at = HAT_TILE[id]; art = id === 'none' ? '<span class="av-none"></span>' : `<img src="assets/onz/hats/${id}.svg" alt="" style="left:${pct(at[0])};top:${pct(at[1])};width:${pct(at[2])}">`; }
     else if (k === 'onz') art = AV.avatarSVG({ ...a, onz: id, hat: 'none', wear: { ...a.wear, look: 'none', eyewear: 'none', neck: 'none' } }, { size: 133, bg: false });
-    else if (k === 'eyewear' || k === 'neck') { const at = WEAR_TILE[id]; art = id === 'none' ? '<span class="av-none"></span>' : `<img src="assets/onz/${k === 'neck' ? 'neck' : 'eyewear'}/${id}.svg" alt="" style="left:${pct(at[0])};top:${pct(at[1])};width:${pct(at[2])}">`; label = name; }
+    else if (k === 'eyewear' || k === 'neck') { const at = WEAR_TILE[id]; art = id === 'none' ? '<span class="av-none"></span>' : `<img src="assets/onz/${k === 'neck' ? `neck/${id}.svg${WEAR_SIDE.has(id) ? '#tile' : ''}` : `eyewear/${id}.svg`}" alt="" style="left:${pct(at[0])};top:${pct(at[1])};width:${pct(at[2])}">`; label = name; }
     else if (k === 'backdrop') { art = `<img class="av-bg-thumb" src="assets/onz/backgrounds/${id}.svg" alt="">`; label = name; }
     else if (k === 'look') { art = id === 'none' ? '<span class="av-none"></span>' : AV.avatarSVG({ ...a, hat: 'none', wear: { ...a.wear, look: id, eyewear: 'none', neck: 'none' } }, { size: 92, bg: false }); label = id === 'none' ? 'None' : id.toUpperCase(); }
     if (locked) chip = k === 'look' ? 'Coming soon' : (lock === 'Campus champion' ? 'Champion' : lock);
@@ -1327,7 +1336,11 @@ function avatarMount(root, app) {
       return;
     }
     const level = LEVELS.find((l) => l[1] === item[2]); const need = level ? level[0] : 0;
-    const art = k === 'hat' ? `<img src="assets/onz/hats/${id}.svg" alt="" class="av-unlock-hat">` : AV.avatarSVG({ ...a, onz: id, hat: 'none' }, { variant: 'head', size: 112, bg: false });
+    // One preview for every kind: the whole Sir Onz wearing just this piece (nothing cropped: tall hats, ears and
+    // neck pieces all fit), or the scene itself for a background.
+    const bare = { ...a, hat: 'none', wear: { ...a.wear, look: 'none', eyewear: 'none', neck: 'none' } };
+    const art = k === 'backdrop' ? `<img src="assets/onz/backgrounds/${id}.svg" alt="" class="av-unlock-bg">`
+      : AV.avatarSVG(k === 'hat' ? { ...bare, hat: id } : k === 'onz' ? { ...bare, onz: id } : { ...bare, wear: { ...bare.wear, [k]: id } }, { size: 100, bg: false });
     sheet(`<div class="av-unlock"><div class="av-unlock-art">${art}</div><h2>${esc(item[1])}</h2>
       ${ozTag(`Unlocks at ${item[2]}`, 'lilac')}
       <div class="av-unlock-progress" role="img" aria-label="${n(Math.min(earned, need))} of ${n(need)} points earned"><span class="av-unlock-bar"><i style="width:${need ? Math.min(100, Math.round((earned / need) * 100)) : 100}%"></i></span><strong>${n(Math.min(earned, need))} / ${n(need)} pts</strong></div>
@@ -1340,7 +1353,8 @@ function avatarMount(root, app) {
   const onPick = (e) => {
     const b = e.target.closest('button[data-k]'); if (!b || !root.contains(b)) return;
     const k = b.dataset.k; let v = b.dataset.v;
-    if (b.dataset.locked) return unlockSheet(k, v);
+    if (b.dataset.locked) { motion.haptic('locked'); return unlockSheet(k, v); }
+    motion.haptic('tick');
     // Tapping the glasses, scarf or hat you're wearing takes it off (as outfit pickers do); "None" still works too.
     const removable = k === 'eyewear' || k === 'neck' || k === 'hat';
     const was = current(k);
@@ -1361,7 +1375,7 @@ function avatarMount(root, app) {
       // Use the saved look right away: the profile listener updates app.profile a moment later, and pages rendered
       // before it fired (Me, Home's hero, the header picture) showed the old Onzo.
       app.profile = { ...app.profile, avatar: saved }; app.ctx.profile = app.profile; start = structuredClone(a); dirty = false;
-      toast('Onzo saved.'); confetti(); app.go('me');
+      motion.haptic('success'); toast('Onzo saved.'); confetti(); app.go('me');
     } catch (err) { toast(errText(err), true); }
   });
   // Leaving with unsaved changes asks first (they were silently dropped before, which read as "it didn't save").

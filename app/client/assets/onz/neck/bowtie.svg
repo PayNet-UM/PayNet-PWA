@@ -1,0 +1,19 @@
+<svg width="200" height="280" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>#tile:target .onz-badge{display:none}</style><g id="tile">
+<ellipse cx="75.5" cy="178" rx="13.5" ry="12" fill="url(#neck-bowtie-g0)"/>
+<ellipse cx="124.5" cy="178" rx="13.5" ry="12" fill="url(#neck-bowtie-g1)"/>
+<ellipse cx="79.5" cy="178" rx="5.5" ry="5" fill="#9E2420" fill-opacity="0.55"/>
+<ellipse cx="120.5" cy="178" rx="5.5" ry="5" fill="#9E2420" fill-opacity="0.55"/>
+<path class="onz-badge" d="M100 163C102.761 163 105 165.239 105 168V173H110C112.761 173 115 175.239 115 178C115 180.761 112.761 183 110 183H105V188C105 190.761 102.761 193 100 193C97.2386 193 95 190.761 95 188V183H90C87.2386 183 85 180.761 85 178C85 175.239 87.2386 173 90 173H95V168C95 165.239 97.2386 163 100 163Z" fill="#E0FF3A"/>
+<defs>
+<linearGradient id="neck-bowtie-g0" x1="75.5" y1="166" x2="75.5" y2="190" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C9302C"/>
+<stop offset="1" stop-color="#FF6A50"/>
+</linearGradient>
+<linearGradient id="neck-bowtie-g1" x1="124.5" y1="166" x2="124.5" y2="190" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C9302C"/>
+<stop offset="1" stop-color="#FF6A50"/>
+</linearGradient>
+</defs>
+</g>
+</svg>

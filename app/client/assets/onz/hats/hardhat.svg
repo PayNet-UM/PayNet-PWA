@@ -1,0 +1,22 @@
+<svg width="200" height="280" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M35 82C35 47.7583 62.7583 20 97 20H103C137.242 20 165 47.7583 165 82V95H35V82Z" fill="url(#hat-hardhat-0)"/>
+<path d="M91 28C91 23.0294 95.0294 19 100 19V19C104.971 19 109 23.0294 109 28V95H91V28Z" fill="url(#hat-hardhat-1)"/>
+<rect x="26" y="85" width="148" height="15" rx="7.5" fill="url(#hat-hardhat-2)"/>
+<circle cx="135" cy="61" r="9" fill="white"/>
+<rect x="130" y="59" width="10" height="4" rx="2" fill="#2B45F0"/>
+<rect x="133" y="56" width="4" height="10" rx="2" fill="#2B45F0"/>
+<defs>
+<linearGradient id="hat-hardhat-0" x1="100" y1="20" x2="100" y2="95" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E2611C"/>
+<stop offset="1" stop-color="#FFA24A"/>
+</linearGradient>
+<linearGradient id="hat-hardhat-1" x1="100" y1="19" x2="100" y2="95" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C94F12"/>
+<stop offset="1" stop-color="#F08A3A"/>
+</linearGradient>
+<linearGradient id="hat-hardhat-2" x1="100" y1="85" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C94F12"/>
+<stop offset="1" stop-color="#F08A3A"/>
+</linearGradient>
+</defs>
+</svg>

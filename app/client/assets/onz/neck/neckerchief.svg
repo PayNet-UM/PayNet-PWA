@@ -1,0 +1,22 @@
+<svg width="200" height="280" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>#tile:target .onz-badge{display:none}</style><g id="tile">
+<path d="M69.9655 179.442C65.4659 173.516 69.6926 165 77.1335 165H122.866C130.307 165 134.534 173.516 130.034 179.442L107.168 209.559C103.566 214.303 96.4335 214.303 92.832 209.559L69.9655 179.442Z" fill="url(#neck-neckerchief-g0)"/>
+<path d="M75.0423 179.912C70.9552 174.657 74.6999 167 81.3571 167H118.643C125.3 167 129.045 174.657 124.958 179.912L106.315 203.881C103.112 207.999 96.888 207.999 93.6852 203.881L75.0423 179.912Z" fill="url(#neck-neckerchief-g1)"/>
+<rect x="56" y="159" width="88" height="16" rx="8" fill="url(#neck-neckerchief-g2)"/>
+<path class="onz-badge" d="M100 163C102.761 163 105 165.239 105 168V173H110C112.761 173 115 175.239 115 178C115 180.761 112.761 183 110 183H105V188C105 190.761 102.761 193 100 193C97.2386 193 95 190.761 95 188V183H90C87.2386 183 85 180.761 85 178C85 175.239 87.2386 173 90 173H95V168C95 165.239 97.2386 163 100 163Z" fill="#E0FF3A"/>
+<defs>
+<linearGradient id="neck-neckerchief-g0" x1="100" y1="165" x2="100" y2="219" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F5B700"/>
+<stop offset="1" stop-color="#FFE27A"/>
+</linearGradient>
+<linearGradient id="neck-neckerchief-g1" x1="100" y1="167" x2="100" y2="212" gradientUnits="userSpaceOnUse">
+<stop stop-color="#B8282A"/>
+<stop offset="1" stop-color="#FF5A4A"/>
+</linearGradient>
+<linearGradient id="neck-neckerchief-g2" x1="100" y1="159" x2="100" y2="175" gradientUnits="userSpaceOnUse">
+<stop stop-color="#9E1F22"/>
+<stop offset="1" stop-color="#D6312B"/>
+</linearGradient>
+</defs>
+</g>
+</svg>

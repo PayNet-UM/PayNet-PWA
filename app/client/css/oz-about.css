@@ -265,3 +265,5 @@ body .info-page, body .information-page { --info-blue:var(--oz-blue-700); --info
 .oz-contact-emailcard .oz-copy-state > span:not(.oz-ic) { position:static; width:auto; height:auto; overflow:visible; clip-path:none; }
 .oz-contact-emailcard .oz-copy-state .oz-ic { width:16px; height:16px; }
 #view .oz-contact-emailcard .oz-contact-addr { overflow-wrap:normal; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+/* Pass 4 spacing: the composer form inherited a 14px legacy margin; blocks are spaced by their parent's gap. */
+.oz-help-panel.fb-form { margin:0; }

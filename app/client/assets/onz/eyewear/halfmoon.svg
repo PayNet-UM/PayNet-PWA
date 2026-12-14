@@ -1,0 +1,37 @@
+<svg width="200" height="280" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect x="43" y="123" width="16" height="4" rx="2" fill="#A8761F"/>
+<rect x="141" y="123" width="16" height="4" rx="2" fill="#A8761F"/>
+<rect x="92" y="125" width="16" height="4" rx="2" fill="#A8761F"/>
+<use xlink:href="#eye-halfmoon-s0" fill="url(#eye-halfmoon-g0)" fill-opacity="0.22"/>
+<mask id="eye-halfmoon-s1" fill="white">
+<use xlink:href="#eye-halfmoon-s0"/>
+</mask>
+<path d="M95.5 128C95.5 130.758 94.9956 133.489 94.0157 136.036C93.0357 138.584 91.5993 140.899 89.7886 142.849C87.9778 144.799 85.8282 146.346 83.4623 147.401C81.0965 148.457 78.5608 149 76 149C73.4392 149 70.9035 148.457 68.5377 147.401C66.1718 146.346 64.0222 144.799 62.2114 142.849C60.4007 140.899 58.9643 138.584 57.9843 136.036C57.0044 133.489 56.5 130.758 56.5 128L76 128H95.5Z" stroke-width="8" stroke="url(#eye-halfmoon-g1)" mask="url(#eye-halfmoon-s1)"/>
+<rect x="56.5" y="126" width="39" height="4" rx="2" fill="#A8761F"/>
+<use xlink:href="#eye-halfmoon-s2" fill="url(#eye-halfmoon-g2)" fill-opacity="0.22"/>
+<mask id="eye-halfmoon-s3" fill="white">
+<use xlink:href="#eye-halfmoon-s2"/>
+</mask>
+<path d="M143.5 128C143.5 130.758 142.996 133.489 142.016 136.036C141.036 138.584 139.599 140.899 137.789 142.849C135.978 144.799 133.828 146.346 131.462 147.401C129.096 148.457 126.561 149 124 149C121.439 149 118.904 148.457 116.538 147.401C114.172 146.346 112.022 144.799 110.211 142.849C108.401 140.899 106.964 138.584 105.984 136.036C105.004 133.489 104.5 130.758 104.5 128L124 128H143.5Z" stroke-width="8" stroke="url(#eye-halfmoon-g3)" mask="url(#eye-halfmoon-s3)"/>
+<rect x="104.5" y="126" width="39" height="4" rx="2" fill="#A8761F"/>
+<defs>
+<linearGradient id="eye-halfmoon-g0" x1="76" y1="107" x2="76" y2="149" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DDDDE3"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<linearGradient id="eye-halfmoon-g1" x1="76" y1="107" x2="76" y2="149" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A8761F"/>
+<stop offset="1" stop-color="#E8C068"/>
+</linearGradient>
+<linearGradient id="eye-halfmoon-g2" x1="124" y1="107" x2="124" y2="149" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DDDDE3"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<linearGradient id="eye-halfmoon-g3" x1="124" y1="107" x2="124" y2="149" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A8761F"/>
+<stop offset="1" stop-color="#E8C068"/>
+</linearGradient>
+<path id="eye-halfmoon-s0" d="M95.5 128C95.5 130.758 94.9956 133.489 94.0157 136.036C93.0357 138.584 91.5993 140.899 89.7886 142.849C87.9778 144.799 85.8282 146.346 83.4623 147.401C81.0965 148.457 78.5608 149 76 149C73.4392 149 70.9035 148.457 68.5377 147.401C66.1718 146.346 64.0222 144.799 62.2114 142.849C60.4007 140.899 58.9643 138.584 57.9843 136.036C57.0044 133.489 56.5 130.758 56.5 128L76 128H95.5Z"/>
+<path id="eye-halfmoon-s2" d="M143.5 128C143.5 130.758 142.996 133.489 142.016 136.036C141.036 138.584 139.599 140.899 137.789 142.849C135.978 144.799 133.828 146.346 131.462 147.401C129.096 148.457 126.561 149 124 149C121.439 149 118.904 148.457 116.538 147.401C114.172 146.346 112.022 144.799 110.211 142.849C108.401 140.899 106.964 138.584 105.984 136.036C105.004 133.489 104.5 130.758 104.5 128L124 128H143.5Z"/>
+</defs>
+</svg>

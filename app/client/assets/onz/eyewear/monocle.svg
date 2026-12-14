@@ -1,0 +1,19 @@
+<svg width="200" height="280" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="124" cy="121" r="17" fill="url(#eye-monocle-g0)" fill-opacity="0.2" stroke-width="4" stroke="url(#eye-monocle-g1)"/>
+<circle cx="138.5" cy="137.5" r="1.5" fill="#D4A541"/>
+<circle cx="141" cy="143.5" r="1.5" fill="#D4A541"/>
+<circle cx="143.5" cy="149.5" r="1.5" fill="#D4A541"/>
+<circle cx="146" cy="155.5" r="1.5" fill="#D4A541"/>
+<circle cx="148.5" cy="161.5" r="1.5" fill="#D4A541"/>
+<circle cx="151" cy="167.5" r="1.5" fill="#D4A541"/>
+<defs>
+<linearGradient id="eye-monocle-g0" x1="124" y1="102" x2="124" y2="140" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DDDDE3"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<linearGradient id="eye-monocle-g1" x1="124" y1="102" x2="124" y2="140" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A8761F"/>
+<stop offset="1" stop-color="#E8C068"/>
+</linearGradient>
+</defs>
+</svg>

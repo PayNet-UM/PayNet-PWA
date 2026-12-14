@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 194.769" fill="none">
+<defs><linearGradient id="bg-penang-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BDECC9"/><stop offset="0.25" stop-color="#E2F7E8"/></linearGradient>
+<clipPath id="bg-penang-canvas"><rect width="90" height="194.769"/></clipPath></defs>
+<g clip-path="url(#bg-penang-canvas)">
+<rect x="-37.965" y="110.632" width="165.931" height="267.320" fill="url(#bg-penang-ground)"/>
+<svg x="0" y="0" width="90" height="112.361" viewBox="0 0 402.502 503.127" preserveAspectRatio="none" overflow="visible">
+<g id="Landmark &#194;&#183; Penang Bridge">
+<rect id="Field" width="402.502" height="503.127" fill="url(#bg-penang-paint0_linear)"/>
+<circle id="Sun" cx="326.101" cy="72.6745" r="31.6784" fill="url(#bg-penang-paint1_linear)"/>
+<path id="Cloud &#194;&#183; back" opacity="0.8" d="M85.1963 122.54C85.1963 115.316 90.9758 110.259 98.2002 110.259C101.09 101.59 109.037 96.5325 118.428 97.9774C125.653 99.4222 130.71 103.757 132.877 110.259C142.269 108.092 150.938 113.149 150.938 121.095C150.938 127.597 145.159 131.932 137.934 131.932H96.0329C89.5309 131.932 85.1963 128.32 85.1963 122.54Z" fill="url(#bg-penang-paint2_linear)"/>
+<path id="Cloud" opacity="0.8" d="M33.5419 120.75C33.5419 110.43 41.7983 103.205 52.1189 103.205C56.2471 90.8207 67.5997 83.5963 81.0165 85.6604C91.337 87.7246 98.5614 93.9169 101.658 103.205C115.074 100.109 127.459 107.334 127.459 118.686C127.459 127.975 119.203 134.167 108.882 134.167H49.0227C39.7342 134.167 33.5419 129.007 33.5419 120.75Z" fill="url(#bg-penang-paint3_linear)"/>
+<path id="Cloud &#194;&#183; back_2" opacity="0.77" d="M262.545 154.863C263.661 148.724 268.684 145.934 274.265 146.492C277.614 139.794 289.893 137.004 296.032 145.375C304.404 143.143 311.66 148.166 311.66 154.863C311.66 159.887 307.195 162.677 302.171 162.677H270.359C265.335 162.677 261.429 159.328 262.545 154.863Z" fill="url(#bg-penang-paint4_linear)"/>
+<path id="Cloud_2" opacity="0.77" d="M223.886 153.752C225.481 144.981 232.657 140.995 240.63 141.792C245.414 132.224 262.955 128.238 271.725 140.198C283.685 137.008 294.05 144.184 294.05 153.752C294.05 160.928 287.671 164.914 280.496 164.914H235.049C227.873 164.914 222.292 160.13 223.886 153.752Z" fill="url(#bg-penang-paint5_linear)"/>
+<ellipse id="Hill" cx="59.63" cy="339.146" rx="149.075" ry="85.718" fill="url(#bg-penang-paint6_linear)"/>
+<ellipse id="Hill_2" cx="283.242" cy="350.326" rx="141.621" ry="74.5374" fill="url(#bg-penang-paint7_linear)"/>
+<rect id="Sea" y="327.965" width="402.502" height="175.163" fill="url(#bg-penang-paint8_linear)"/>
+<path id="Sea Band 1" d="M0 503.117V346.588L7.45374 347.482L14.9075 348.302L22.3612 349.048L29.815 349.644L37.2687 350.091L44.7224 350.278H52.1762L59.6299 350.091L67.0836 349.644L74.5374 349.048L81.9911 348.302L89.4449 347.482L96.8986 346.588L104.352 345.694L111.806 344.874L119.26 344.128L126.714 343.532L134.167 343.085L141.621 342.898H149.075L156.529 343.085L163.982 343.532L171.436 344.128L178.89 344.874L186.343 345.694L193.797 346.588L201.251 347.482L208.705 348.302L216.158 349.048L223.612 349.644L231.066 350.091L238.52 350.278H245.973L253.427 350.091L260.881 349.644L268.335 349.048L275.788 348.302L283.242 347.482L290.696 346.588L298.15 345.694L305.603 344.874L313.057 344.128L320.511 343.532L327.965 343.085L335.418 342.898H342.872L350.326 343.085L357.779 343.532L365.233 344.128L372.687 344.874L380.141 345.694L387.594 346.588L395.048 347.482L402.502 348.302V503.117H0Z" fill="url(#bg-penang-paint9_linear)"/>
+<path id="Sea Band 2" d="M0 503.129V377.087L7.45374 377.124L14.9075 376.863L22.3612 376.267L29.815 375.41L37.2687 374.329L44.7224 373.136L52.1762 371.944L59.6299 370.751L67.0836 369.745L74.5374 368.962L81.9911 368.44L89.4449 368.217L96.8986 368.329L104.352 368.776L111.806 369.521L119.26 370.49L126.714 371.646L134.167 372.838L141.621 374.031L149.075 375.149L156.529 376.043L163.982 376.714L171.436 377.087L178.89 377.124L186.343 376.863L193.797 376.267L201.251 375.41L208.705 374.329L216.158 373.136L223.612 371.944L231.066 370.751L238.52 369.745L245.973 368.962L253.427 368.44L260.881 368.217L268.335 368.329L275.788 368.776L283.242 369.521L290.696 370.49L298.15 371.646L305.603 372.838L313.057 374.031L320.511 375.149L327.965 376.043L335.418 376.714L342.872 377.087L350.326 377.124L357.779 376.863L365.233 376.267L372.687 375.41L380.141 374.329L387.594 373.136L395.048 371.944L402.502 370.751V503.129H0Z" fill="url(#bg-penang-paint10_linear)"/>
+<path id="Sea Band 3" d="M0 503.111V403.305L7.45374 401.814L14.9075 400.175L22.3612 398.572L29.815 397.193L37.2687 396.15L44.7224 395.553L52.1762 395.441L59.6299 395.814L67.0836 396.671L74.5374 397.938L81.9911 399.429L89.4449 401.069L96.8986 402.672L104.352 404.05L111.806 405.094L119.26 405.69L126.714 405.802L134.167 405.429L141.621 404.572L149.075 403.305L156.529 401.814L163.982 400.175L171.436 398.572L178.89 397.193L186.343 396.15L193.797 395.553L201.251 395.441L208.705 395.814L216.158 396.671L223.612 397.938L231.066 399.429L238.52 401.069L245.973 402.672L253.427 404.05L260.881 405.094L268.335 405.69L275.788 405.802L283.242 405.429L290.696 404.572L298.15 403.305L305.603 401.814L313.057 400.175L320.511 398.572L327.965 397.193L335.418 396.15L342.872 395.553L350.326 395.441L357.779 395.814L365.233 396.671L372.687 397.938L380.141 399.429L387.594 401.069L395.048 402.672L402.502 404.05V503.111H0Z" fill="url(#bg-penang-paint11_linear)"/>
+<path id="Pylons" d="M125.223 190.07C128.105 190.07 130.441 192.406 130.441 195.288V199.76C130.441 199.987 130.423 200.212 130.395 200.432C130.657 200.931 130.849 201.478 130.952 202.062L150.631 314.037C151.166 317.078 149.134 319.976 146.093 320.511C143.052 321.045 140.154 319.013 139.62 315.973L132.688 276.534H113.286L106.354 315.973C105.819 319.013 102.921 321.045 99.8802 320.511C96.8394 319.976 94.8077 317.078 95.3422 314.037L115.023 202.062C115.126 201.478 115.316 200.931 115.578 200.432C115.549 200.212 115.534 199.987 115.534 199.76V195.288C115.534 192.407 117.869 190.07 120.75 190.07H125.223ZM281.751 190.07C284.633 190.07 286.969 192.406 286.969 195.288V199.76C286.969 199.987 286.952 200.211 286.924 200.431C287.186 200.93 287.377 201.478 287.48 202.062L307.161 314.037C307.695 317.078 305.662 319.976 302.621 320.511C299.581 321.045 296.682 319.013 296.148 315.973L289.216 276.534H269.814L262.882 315.973C262.348 319.013 259.449 321.045 256.409 320.511C253.368 319.976 251.336 317.078 251.87 314.037L271.551 202.062C271.654 201.478 271.844 200.931 272.106 200.433C272.077 200.212 272.062 199.988 272.062 199.76V195.288C272.062 192.406 274.398 190.07 277.28 190.07H281.751ZM114.726 268.335H131.247L122.987 221.336L114.726 268.335ZM271.254 268.335H287.776L279.515 221.336L271.254 268.335Z" fill="url(#bg-penang-paint12_linear)"/>
+<rect id="Cable" x="121.552" y="200.846" width="2.9815" height="120.815" rx="1.49075" transform="rotate(15.7512 121.552 200.846)" fill="url(#bg-penang-paint13_linear)"/>
+<rect id="Cable_2" x="121.552" y="201.656" width="2.9815" height="120.815" rx="1.49075" transform="rotate(-15.7512 121.552 201.656)" fill="url(#bg-penang-paint14_linear)"/>
+<rect id="Cable_3" x="121.688" y="200.518" width="2.9815" height="133.503" rx="1.49075" transform="rotate(29.4275 121.688 200.518)" fill="url(#bg-penang-paint15_linear)"/>
+<rect id="Cable_4" x="121.688" y="201.984" width="2.9815" height="133.503" rx="1.49075" transform="rotate(-29.4275 121.688 201.984)" fill="url(#bg-penang-paint16_linear)"/>
+<rect id="Cable_5" x="121.849" y="200.287" width="2.9815" height="152.319" rx="1.49075" transform="rotate(40.2364 121.849 200.287)" fill="url(#bg-penang-paint17_linear)"/>
+<rect id="Cable_6" x="121.849" y="202.215" width="2.9815" height="152.319" rx="1.49075" transform="rotate(-40.2364 121.849 202.215)" fill="url(#bg-penang-paint18_linear)"/>
+<rect id="Cable_7" x="278.08" y="200.846" width="2.9815" height="120.815" rx="1.49075" transform="rotate(15.7512 278.08 200.846)" fill="url(#bg-penang-paint19_linear)"/>
+<rect id="Cable_8" x="278.08" y="201.656" width="2.9815" height="120.815" rx="1.49075" transform="rotate(-15.7512 278.08 201.656)" fill="url(#bg-penang-paint20_linear)"/>
+<rect id="Cable_9" x="278.217" y="200.518" width="2.9815" height="133.503" rx="1.49075" transform="rotate(29.4275 278.217 200.518)" fill="url(#bg-penang-paint21_linear)"/>
+<rect id="Cable_10" x="278.217" y="201.984" width="2.9815" height="133.503" rx="1.49075" transform="rotate(-29.4275 278.217 201.984)" fill="url(#bg-penang-paint22_linear)"/>
+<rect id="Cable_11" x="278.377" y="200.287" width="2.9815" height="152.319" rx="1.49075" transform="rotate(40.2364 278.377 200.287)" fill="url(#bg-penang-paint23_linear)"/>
+<rect id="Cable_12" x="278.377" y="202.215" width="2.9815" height="152.319" rx="1.49075" transform="rotate(-40.2364 278.377 202.215)" fill="url(#bg-penang-paint24_linear)"/>
+<rect id="Deck" x="-7.45374" y="313.057" width="417.409" height="13.4167" rx="6.70836" fill="url(#bg-penang-paint25_linear)"/>
+<path id="Deck Lights" opacity="0.9" d="M25.7731 317.529C26.5645 317.53 27.2057 318.171 27.2057 318.963V319.823C27.2054 320.615 26.5644 321.256 25.7731 321.256H18.9498C18.1583 321.256 17.5165 320.615 17.5162 319.823V318.963C17.5162 318.171 18.1582 317.529 18.9498 317.529H25.7731ZM43.6617 317.529C44.4534 317.529 45.0953 318.171 45.0953 318.963V319.823C45.0951 320.615 44.4532 321.256 43.6617 321.256H36.8385C36.0471 321.256 35.4052 320.615 35.4049 319.823V318.963C35.4049 318.171 36.0469 317.529 36.8385 317.529H43.6617ZM61.5504 317.529C62.3421 317.529 62.984 318.171 62.984 318.963V319.823C62.9837 320.615 62.3419 321.256 61.5504 321.256H54.7272C53.9359 321.256 53.2948 320.615 53.2946 319.823V318.963C53.2946 318.171 53.9357 317.53 54.7272 317.529H61.5504ZM79.4401 317.529C80.2315 317.53 80.8727 318.171 80.8727 318.963V319.823C80.8724 320.615 80.2313 321.256 79.4401 321.256H72.6168C71.8253 321.256 71.1835 320.615 71.1832 319.823V318.963C71.1832 318.171 71.8252 317.529 72.6168 317.529H79.4401ZM97.3287 317.529C98.1203 317.529 98.7623 318.171 98.7623 318.963V319.823C98.7621 320.615 98.1202 321.256 97.3287 321.256H90.5055C89.714 321.256 89.0722 320.615 89.0719 319.823V318.963C89.0719 318.171 89.7139 317.529 90.5055 317.529H97.3287ZM115.217 317.529C116.009 317.529 116.651 318.171 116.651 318.963V319.823C116.651 320.615 116.009 321.256 115.217 321.256H108.394C107.603 321.256 106.962 320.615 106.962 319.823V318.963C106.962 318.171 107.603 317.529 108.394 317.529H115.217ZM133.106 317.529C133.898 317.529 134.54 318.171 134.54 318.963V319.823C134.539 320.615 133.898 321.256 133.106 321.256H126.284C125.492 321.256 124.85 320.615 124.85 319.823V318.963C124.85 318.171 125.492 317.529 126.284 317.529H133.106ZM150.996 317.529C151.787 317.529 152.429 318.171 152.429 318.963V319.823C152.429 320.615 151.787 321.256 150.996 321.256H144.172C143.381 321.256 142.739 320.615 142.739 319.823V318.963C142.739 318.171 143.381 317.529 144.172 317.529H150.996ZM168.884 317.529C169.676 317.529 170.318 318.171 170.318 318.963V319.823C170.318 320.615 169.676 321.256 168.884 321.256H162.061C161.27 321.256 160.628 320.615 160.628 319.823V318.963C160.628 318.171 161.27 317.529 162.061 317.529H168.884ZM186.773 317.529C187.565 317.529 188.207 318.171 188.207 318.963V319.823C188.206 320.615 187.565 321.256 186.773 321.256H179.951C179.159 321.256 178.517 320.615 178.517 319.823V318.963C178.517 318.171 179.159 317.529 179.951 317.529H186.773ZM204.663 317.529C205.454 317.529 206.096 318.171 206.096 318.963V319.823C206.096 320.615 205.454 321.256 204.663 321.256H197.839C197.048 321.256 196.406 320.615 196.406 319.823V318.963C196.406 318.171 197.048 317.529 197.839 317.529H204.663ZM222.551 317.529C223.343 317.529 223.985 318.171 223.985 318.963V319.823C223.985 320.615 223.343 321.256 222.551 321.256H215.728C214.937 321.256 214.295 320.615 214.295 319.823V318.963C214.295 318.171 214.937 317.529 215.728 317.529H222.551ZM240.44 317.529C241.232 317.529 241.874 318.171 241.874 318.963V319.823C241.873 320.615 241.232 321.256 240.44 321.256H233.618C232.826 321.256 232.184 320.615 232.184 319.823V318.963C232.184 318.171 232.826 317.529 233.618 317.529H240.44ZM258.33 317.529C259.121 317.529 259.762 318.171 259.762 318.963V319.823C259.762 320.615 259.121 321.256 258.33 321.256H251.506C250.715 321.256 250.073 320.615 250.073 319.823V318.963C250.073 318.171 250.715 317.529 251.506 317.529H258.33ZM276.218 317.529C277.01 317.529 277.652 318.171 277.652 318.963V319.823C277.652 320.615 277.01 321.256 276.218 321.256H269.395C268.604 321.256 267.962 320.615 267.962 319.823V318.963C267.962 318.171 268.604 317.529 269.395 317.529H276.218ZM294.107 317.529C294.899 317.529 295.541 318.171 295.541 318.963V319.823C295.54 320.615 294.899 321.256 294.107 321.256H287.284C286.493 321.256 285.851 320.615 285.851 319.823V318.963C285.851 318.171 286.492 317.53 287.284 317.529H294.107ZM311.997 317.529C312.788 317.53 313.429 318.171 313.429 318.963V319.823C313.429 320.615 312.788 321.256 311.997 321.256H305.173C304.382 321.256 303.74 320.615 303.74 319.823V318.963C303.74 318.171 304.382 317.529 305.173 317.529H311.997ZM329.885 317.529C330.677 317.529 331.319 318.171 331.319 318.963V319.823C331.319 320.615 330.677 321.256 329.885 321.256H323.062C322.271 321.256 321.629 320.615 321.629 319.823V318.963C321.629 318.171 322.271 317.529 323.062 317.529H329.885ZM347.774 317.529C348.566 317.529 349.208 318.171 349.208 318.963V319.823C349.207 320.615 348.566 321.256 347.774 321.256H340.951C340.16 321.256 339.518 320.615 339.518 319.823V318.963C339.518 318.171 340.159 317.53 340.951 317.529H347.774ZM365.664 317.529C366.455 317.53 367.096 318.171 367.096 318.963V319.823C367.096 320.615 366.455 321.256 365.664 321.256H358.84C358.049 321.256 357.407 320.615 357.407 319.823V318.963C357.407 318.171 358.049 317.529 358.84 317.529H365.664ZM383.552 317.529C384.344 317.529 384.986 318.171 384.986 318.963V319.823C384.986 320.615 384.344 321.256 383.552 321.256H376.729C375.938 321.256 375.296 320.615 375.296 319.823V318.963C375.296 318.171 375.938 317.529 376.729 317.529H383.552Z" fill="url(#bg-penang-paint26_linear)"/>
+<circle id="Pylon Light" cx="122.987" cy="188.58" r="3.72687" fill="url(#bg-penang-paint27_linear)"/>
+<circle id="Pylon Light_2" cx="279.515" cy="188.58" r="3.72687" fill="url(#bg-penang-paint28_linear)"/>
+<ellipse id="Shore" cx="201.251" cy="529.215" rx="275.788" ry="96.8986" fill="url(#bg-penang-paint29_linear)"/>
+<path id="Trees" d="M62.6112 412.938C70.4569 412.938 77.2131 417.959 80.2616 425.18C81.3029 424.972 82.3801 424.863 83.4823 424.863C92.5386 424.864 99.8798 432.205 99.8798 441.262C99.8798 450.318 92.5386 457.66 83.4823 457.66C78.7221 457.66 74.4359 455.631 71.4403 452.392C68.7925 453.853 65.7912 454.679 62.6112 454.679C59.2094 454.679 56.0131 453.733 53.2343 452.075C49.9741 455.514 45.3627 457.66 40.2499 457.66C30.3702 457.66 22.3612 449.65 22.3612 439.771C22.3615 429.891 30.3704 421.882 40.2499 421.882C42.3014 421.882 44.2721 422.229 46.1073 422.864C49.5201 416.908 55.6349 412.938 62.6112 412.938Z" fill="url(#bg-penang-paint30_linear)"/>
+</g>
+<defs>
+<linearGradient id="bg-penang-paint0_linear" x1="201.251" y1="0" x2="201.251" y2="503.127" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8FC8FB"/>
+<stop offset="1" stop-color="#E3F2FF"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint1_linear" x1="326.101" y1="40.9961" x2="326.101" y2="104.353" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EAFF8A"/>
+<stop offset="1" stop-color="#F7FFD1"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint2_linear" x1="118.067" y1="97.7324" x2="118.067" y2="131.932" gradientUnits="userSpaceOnUse">
+<stop stop-color="#D6E9FD"/>
+<stop offset="1" stop-color="#E7F2FE"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint3_linear" x1="80.5004" y1="85.3105" x2="80.5004" y2="134.167" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F6FAFF"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint4_linear" x1="287.006" y1="140.189" x2="287.006" y2="162.677" gradientUnits="userSpaceOnUse">
+<stop stop-color="#D6E9FD"/>
+<stop offset="1" stop-color="#E7F2FE"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint5_linear" x1="258.831" y1="132.789" x2="258.831" y2="164.914" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F6FAFF"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint6_linear" x1="59.63" y1="253.428" x2="59.63" y2="424.864" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2E9A5E"/>
+<stop offset="1" stop-color="#7FD69B"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint7_linear" x1="283.242" y1="275.789" x2="283.242" y2="424.864" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2E9A5E"/>
+<stop offset="1" stop-color="#7FD69B"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint8_linear" x1="201.251" y1="327.965" x2="201.251" y2="503.128" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3F8FE0"/>
+<stop offset="1" stop-color="#9FD0FB"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint9_linear" x1="201.251" y1="342.898" x2="201.251" y2="503.117" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5AA2E6"/>
+<stop offset="1" stop-color="#8CC5F8"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint10_linear" x1="201.251" y1="368.217" x2="201.251" y2="503.129" gradientUnits="userSpaceOnUse">
+<stop stop-color="#79B7F0"/>
+<stop offset="1" stop-color="#A8D5FB"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint11_linear" x1="201.251" y1="395.441" x2="201.251" y2="503.111" gradientUnits="userSpaceOnUse">
+<stop stop-color="#9CCAF6"/>
+<stop offset="1" stop-color="#C6E4FD"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint12_linear" x1="201.251" y1="190.07" x2="201.251" y2="320.596" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E6EDFB"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint13_linear" x1="123.043" y1="200.846" x2="123.043" y2="321.661" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8A95B8"/>
+<stop offset="1" stop-color="#C3CBE0"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint14_linear" x1="123.043" y1="201.656" x2="123.043" y2="322.471" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8A95B8"/>
+<stop offset="1" stop-color="#C3CBE0"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint15_linear" x1="123.179" y1="200.518" x2="123.179" y2="334.021" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8A95B8"/>
+<stop offset="1" stop-color="#C3CBE0"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint16_linear" x1="123.179" y1="201.984" x2="123.179" y2="335.487" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8A95B8"/>
+<stop offset="1" stop-color="#C3CBE0"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint17_linear" x1="123.339" y1="200.287" x2="123.339" y2="352.606" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8A95B8"/>
+<stop offset="1" stop-color="#C3CBE0"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint18_linear" x1="123.339" y1="202.215" x2="123.339" y2="354.534" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8A95B8"/>
+<stop offset="1" stop-color="#C3CBE0"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint19_linear" x1="279.571" y1="200.846" x2="279.571" y2="321.661" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8A95B8"/>
+<stop offset="1" stop-color="#C3CBE0"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint20_linear" x1="279.571" y1="201.656" x2="279.571" y2="322.471" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8A95B8"/>
+<stop offset="1" stop-color="#C3CBE0"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint21_linear" x1="279.708" y1="200.518" x2="279.708" y2="334.021" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8A95B8"/>
+<stop offset="1" stop-color="#C3CBE0"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint22_linear" x1="279.708" y1="201.984" x2="279.708" y2="335.487" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8A95B8"/>
+<stop offset="1" stop-color="#C3CBE0"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint23_linear" x1="279.868" y1="200.287" x2="279.868" y2="352.606" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8A95B8"/>
+<stop offset="1" stop-color="#C3CBE0"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint24_linear" x1="279.868" y1="202.215" x2="279.868" y2="354.534" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8A95B8"/>
+<stop offset="1" stop-color="#C3CBE0"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint25_linear" x1="201.251" y1="313.057" x2="201.251" y2="326.473" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8A95B8"/>
+<stop offset="1" stop-color="#C3CBE0"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint26_linear" x1="201.251" y1="317.529" x2="201.251" y2="321.256" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F5B700"/>
+<stop offset="1" stop-color="#FFE27A"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint27_linear" x1="122.987" y1="184.854" x2="122.987" y2="192.307" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C4E81F"/>
+<stop offset="1" stop-color="#E0FF3A"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint28_linear" x1="279.515" y1="184.854" x2="279.515" y2="192.307" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C4E81F"/>
+<stop offset="1" stop-color="#E0FF3A"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint29_linear" x1="201.251" y1="432.316" x2="201.251" y2="626.114" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A3E4B4"/>
+<stop offset="1" stop-color="#E2F7E8"/>
+</linearGradient>
+<linearGradient id="bg-penang-paint30_linear" x1="61.1205" y1="412.938" x2="61.1205" y2="457.66" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3FAE6C"/>
+<stop offset="1" stop-color="#86D9A3"/>
+</linearGradient>
+<clipPath id="bg-penang-clip0">
+<rect width="2538.86" height="2443.47" fill="white" transform="translate(-1281.81 -771.542)"/>
+</clipPath>
+<clipPath id="bg-penang-clip1">
+<rect width="2538.86" height="974.261" fill="white" transform="translate(-1281.81 -499.516)"/>
+</clipPath>
+<clipPath id="bg-penang-clip2">
+<rect x="-1281.81" y="-499.516" width="2538.86" height="974.261" rx="5.16028" fill="white"/>
+</clipPath>
+<clipPath id="bg-penang-clip3">
+<rect width="402.502" height="474.746" fill="white"/>
+</clipPath>
+<clipPath id="bg-penang-clip4">
+<rect width="402.502" height="503.127" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+</g>
+</svg>

@@ -1,0 +1,44 @@
+<svg width="200" height="280" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="100" cy="98.5" rx="64" ry="5.5" fill="#0B0F3A" fill-opacity="0.18"/>
+<path d="M33 82.28C33 51.1974 58.1974 26 89.28 26H110.72C141.803 26 167 51.1974 167 82.28V99H33V82.28Z" fill="url(#hat-tabung-0)"/>
+<rect x="28" y="78" width="144" height="23" rx="11.5" fill="url(#hat-tabung-1)"/>
+<rect x="46" y="82" width="3" height="15" rx="1.5" fill="#14422C" fill-opacity="0.35"/>
+<rect x="66" y="82" width="3" height="15" rx="1.5" fill="#14422C" fill-opacity="0.35"/>
+<rect x="86" y="82" width="3" height="15" rx="1.5" fill="#14422C" fill-opacity="0.35"/>
+<rect x="106" y="82" width="3" height="15" rx="1.5" fill="#14422C" fill-opacity="0.35"/>
+<rect x="126" y="82" width="3" height="15" rx="1.5" fill="#14422C" fill-opacity="0.35"/>
+<rect x="146" y="82" width="3" height="15" rx="1.5" fill="#14422C" fill-opacity="0.35"/>
+<rect x="38" y="56" width="124" height="4" rx="2" fill="url(#hat-tabung-2)" fill-opacity="0.45"/>
+<rect x="35" y="78" width="130" height="4" rx="2" fill="url(#hat-tabung-3)" fill-opacity="0.45"/>
+<rect x="86" y="41" width="28" height="6" rx="3" fill="#14422C"/>
+<circle cx="100" cy="22" r="13" fill="url(#hat-tabung-4)"/>
+<circle cx="100" cy="22" r="9.5" fill="url(#hat-tabung-5)"/>
+<rect x="94.5" y="20" width="11" height="4" rx="2" fill="#FFF3C4"/>
+<rect x="98" y="16.5" width="4" height="11" rx="2" fill="#FFF3C4"/>
+<defs>
+<linearGradient id="hat-tabung-0" x1="100" y1="26" x2="100" y2="99" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3F9A6B"/>
+<stop offset="1" stop-color="#7FD39E"/>
+</linearGradient>
+<linearGradient id="hat-tabung-1" x1="100" y1="78" x2="100" y2="101" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2B7A52"/>
+<stop offset="1" stop-color="#4FB07C"/>
+</linearGradient>
+<linearGradient id="hat-tabung-2" x1="100" y1="56" x2="100" y2="60" gradientUnits="userSpaceOnUse">
+<stop stop-color="#276B4F"/>
+<stop offset="1" stop-color="#498D6A"/>
+</linearGradient>
+<linearGradient id="hat-tabung-3" x1="100" y1="78" x2="100" y2="82" gradientUnits="userSpaceOnUse">
+<stop stop-color="#276B4F"/>
+<stop offset="1" stop-color="#498D6A"/>
+</linearGradient>
+<linearGradient id="hat-tabung-4" x1="100" y1="9" x2="100" y2="35" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C9952B"/>
+<stop offset="1" stop-color="#FFD560"/>
+</linearGradient>
+<linearGradient id="hat-tabung-5" x1="100" y1="12.5" x2="100" y2="31.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E0A92F"/>
+<stop offset="1" stop-color="#F7C94E"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,6 +1,6 @@
 import { pointsGuideHTML, pointsGuideMount } from './points-guide.js';
 import { POINT_LEVELS, learningPlan, livePointEarningOn, earnedPoints, DEFAULT_POINT_RULES, pointsRules, SELF_LESSON_COUNT } from './points-policy.js';
-import { HATS } from './avatar.js';
+import { HATS, EYEWEAR, NECKWEAR, BACKDROPS } from './avatar.js';
 import { ozIcon } from './oz-icons.js';
 import { ozListRow, ozTag } from './oz-ui.js';
 import { feedbackFormHTML, mountFeedbackForm } from './feedback.js';
@@ -188,7 +188,8 @@ function ozPointsRender(app = {}) {
     const inner = `<span class="oz-pg-dot${done ? ' is-done' : ''}" aria-hidden="true"></span><span class="oz-pg-name">${esc(label)}</span>${ozTag(tag, 'points')}`;
     return `<li>${student && href ? `<a class="oz-pg-row" href="${href}"${done ? ' aria-label="' + esc(label) + ': done"' : ''}>${inner}</a>` : `<span class="oz-pg-row">${inner}</span>`}</li>`;
   };
-  const hatFor = (label) => HATS.find((h) => h[2] === label)?.[1];
+  // Wardrobe pieces this level unlocks (hats, eyewear, neck pieces, backgrounds): the name when there is one, a count when there are several.
+  const hatFor = (label) => { const h = [...HATS, ...EYEWEAR, ...NECKWEAR, ...BACKDROPS].filter((x) => x[2] === label); return h.length === 1 ? h[0][1] : h.length ? `${h.length} new items` : ''; };
   const level = ([threshold, label], i) => {
     const hat = i === 0 ? 'No hat' : hatFor(label) || (i >= 3 ? 'Colours and looks' : '');
     const body = `<span class="oz-row-lead">${ozIcon(i >= 3 ? 'leagues' : 'hat')}</span><span class="oz-row-text"><span class="oz-row-title">${esc(label)}</span><span class="oz-row-sub">${n(threshold)} pts${hat ? ' · ' + esc(hat) : ''}</span></span>`;
