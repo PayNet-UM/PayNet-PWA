@@ -3,6 +3,8 @@ import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+// Event dates a few months ahead, so the events never expire before the test runs.
+const futureDay=(extra=0)=>new Date(Date.now()+(90+extra)*864e5).toISOString().slice(0,10);
 const BASE=process.env.BASE||'http://localhost:5173/?mode=demo',ADMIN=process.env.ADMIN||new URL('admin/?mode=demo',BASE).href;
 const SHOTS=process.env.SHOTS||'/tmp/e2e/event-submissions';fs.mkdirSync(SHOTS,{recursive:true});
 const browser=await chromium.launch(process.env.PLAYWRIGHT_CHANNEL?{channel:process.env.PLAYWRIGHT_CHANNEL}:{}),errors=[];
@@ -13,7 +15,7 @@ try{
   await student.goto(BASE+'#/events');await student.waitForSelector('.event-gallery-grid');await student.click('[data-event-submit]');
   const form=student.locator('#event-submission-form'),title='Student Robotics Showcase (demo)';
   await form.locator('[name=name]').fill(title);await form.locator('[name=category]').selectOption('competitions');
-  await form.locator('[name=start]').fill('2026-12-12');await form.locator('[name=end]').fill('2026-12-12');
+  await form.locator('[name=start]').fill(futureDay());await form.locator('[name=end]').fill(futureDay());
   await form.locator('[name=time]').fill('10 am – 4 pm');await form.locator('[name=location]').fill('Dewan Tunku Canselor');
   await form.locator('[name=organiser]').fill('UM Robotics Society');await form.locator('[name=description]').fill('Meet student builders and explore their robotics projects.');
   await form.locator('[name=poster]').setInputFiles(fileURLToPath(new URL('../app/client/assets/feskum-2026/feed-03.jpg',import.meta.url)));
@@ -44,7 +46,7 @@ try{
   await student.click('#sheet [data-close]');
   // Declining returns useful feedback without exposing the event publicly.
   await student.click('[data-event-submit]');const second=student.locator('#event-submission-form');
-  for(const [key,value] of Object.entries({name:'Venue pending (demo)',start:'2026-12-13',end:'2026-12-13',location:'TBC',organiser:'UM Robotics Society',description:'A second student event.'}))await second.locator(`[name=${key}]`).fill(value);
+  for(const [key,value] of Object.entries({name:'Venue pending (demo)',start:futureDay(1),end:futureDay(1),location:'TBC',organiser:'UM Robotics Society',description:'A second student event.'}))await second.locator(`[name=${key}]`).fill(value);
   await second.locator('[name=category]').selectOption('talks');await second.locator('button[type=submit]').click();await student.waitForSelector('#view-my-events');await student.click('#sheet [data-close]');
   await admin.locator('.event-submission-item').filter({hasText:'Venue pending (demo)'}).locator('[data-review-event]').click();
   await admin.click('#event-review-form button[value=reject]');await admin.waitForSelector('#event-review-form .event-form-error:not([hidden])');
