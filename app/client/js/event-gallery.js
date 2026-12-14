@@ -6,7 +6,7 @@ import {EVENT_CATEGORIES,categoryLabel} from './event-categories.js';
 import {EVENT_REACTIONS,reactionKey,watchEventReactions,setEventReaction} from './event-reactions.js';
 import {eventCalendarHTML,eventsInMonth,eventsOnDate,eventArchiveEvents,shiftEventMonth,shiftEventDay,calendarDateLabel} from './event-calendar.js';
 import {galleryEvents,eventCover,eventToday,eventExpired,feskumFloorMapAvailable} from './event-catalog.js';
-import {EASE,rubber,springBack} from './oz-motion.js';
+import {EASE,rubber,springBack,reactPop,rollCount} from './oz-motion.js';
 const calReduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Month/week change like iOS Calendar: the old page and the new one slide together on the push curve while the grid's
 // height glides between 5 and 6 rows. No fade from nothing, no overshoot. `from` is where a swipe left the old page.
@@ -71,7 +71,8 @@ export function eventGalleryMount(root,app){
     const state=reactionState.get(button.dataset.reactionKey),emoji=button.dataset.eventReact;
     button.setAttribute('aria-pressed',String(state?.mine===emoji));
     button.disabled=busy.has(button.dataset.reactionKey)||!state;
-    $('[data-reaction-count]',button).textContent=n(state?.counts[emoji]||0);
+    const count=$('[data-reaction-count]',button),text=n(state?.counts[emoji]||0);
+    if(count.dataset.painted)rollCount(count,text);else{count.textContent=text;if(state)count.dataset.painted='1';}
   });
   const syncReactions=()=>{
     const keys=new Set(shown.map(reactionKey));
@@ -163,6 +164,7 @@ export function eventGalleryMount(root,app){
     const reaction=e.target.closest('[data-event-react]');
     if(reaction){
       const key=reaction.dataset.reactionKey;if(busy.has(key))return;
+      reactPop(reaction,{added:reactionState.get(key)?.mine!==reaction.dataset.eventReact});
       busy.add(key);paintReactions();
       try{await setEventReaction(app.ctx,key,reactionState.get(key)?.mine===reaction.dataset.eventReact?null:reaction.dataset.eventReact);}
       catch(error){toast(errText(error),true);}finally{busy.delete(key);if(!disposed)paintReactions();}

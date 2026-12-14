@@ -209,6 +209,7 @@ async function activitiesRender(app) {
 
 function homeMount(root, app) {
   showStreakMotion(root, app);
+  const stopIdle = motion.heroIdle(root);
   mountUsernameCopy(root, app);
   $('#level-guide', root).onclick = () => {
     const lvl = levelOf(earnedTotal(app.ledger)), r = app.rules;
@@ -233,14 +234,14 @@ function homeMount(root, app) {
   $$('[data-home-event]', root).forEach((b) => { b.onclick = () => openEventPoster(events[Number(b.dataset.homeEvent)].poster, { trigger: b.querySelector('img') }); });
   const stopDots = mountRailDots(root);
   const homeDeals = $('#home-live-list', root);
-  if (!homeDeals) return stopDots;
+  if (!homeDeals) return () => { stopDots(); stopIdle(); };
   const writeDeals = dealListWriter(homeDeals);
   const liveDeals = mountLiveDeals(app, (rows, message) => {
     const featured = rows.filter(({ status }) => status === 'Available' || status === 'Claimed today' || status === 'Busy right now' || status.startsWith('Opens '))
       .sort(availableFirst)[0];
     writeDeals(featured ? ozLiveDealCard(featured) : dealMessage(message));
   }, () => D.listVerifiedMerchants(app.ctx));
-  return () => { stopDots(); liveDeals.stop(); };
+  return () => { stopDots(); liveDeals.stop(); stopIdle(); };
 }
 // Page dots for a swipe rail: the dot follows the card in view; tapping a dot scrolls to its card.
 function mountRailDots(root) {

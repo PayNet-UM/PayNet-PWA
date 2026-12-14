@@ -35,7 +35,9 @@
 /* ---------- Button (431:75) ---------- */
 .oz-btn { display:inline-flex; align-items:center; justify-content:center; gap:var(--oz-space-2); min-height:var(--oz-touch);
   border:1px solid transparent; border-radius:var(--oz-radius-pill); cursor:pointer; text-decoration:none; white-space:nowrap;
-  transition:background-color 120ms var(--oz-ease-out), opacity 120ms var(--oz-ease-out), transform 120ms var(--oz-ease-out); }
+  transition:background-color 120ms var(--oz-ease-out), opacity 120ms var(--oz-ease-out), transform 120ms var(--oz-ease-out), scale 120ms var(--oz-ease-out); }
+/* Press feel: every button gives a little under the thumb, like the chips and cards already do */
+.oz-btn:active:not(:disabled):not([aria-busy="true"]) { scale:.97; }
 .oz-btn-md { padding:var(--oz-space-4) 24px; font:700 16px/20px var(--oz-font-ui); }
 .oz-btn-sm { padding:var(--oz-space-3) 16px; font:600 14px/20px var(--oz-font-ui); }
 .oz-btn-block { display:flex; width:100%; }
@@ -97,9 +99,9 @@
 .oz-row-title { font:600 16px/24px var(--oz-font-ui); color:var(--oz-text-primary); overflow-wrap:anywhere; }
 .oz-row-sub { font:500 12px/16px var(--oz-font-ui); color:var(--oz-text-secondary); overflow-wrap:anywhere; }
 .oz-row .oz-row-chev { width:24px; height:24px; color:var(--oz-text-primary); }
-a.oz-row { transition:background-color 120ms var(--oz-ease-out); }
+a.oz-row { transition:background-color 120ms var(--oz-ease-out), scale 120ms var(--oz-ease-out); }
 @media (hover:hover) { a.oz-row:hover { background:var(--oz-bg-subtle); } }
-a.oz-row:active { background:var(--oz-bg-subtle); }
+a.oz-row:active { background:var(--oz-bg-subtle); scale:.99; }
 
 /* ---------- Section head ---------- */
 .oz-section-head { display:flex; align-items:baseline; justify-content:space-between; gap:var(--oz-space-3); margin:0 0 var(--oz-space-3); }
@@ -180,6 +182,17 @@ a.oz-row:active { background:var(--oz-bg-subtle); }
 .oz-hero-art .h-tail-stem { left:147.28px; top:122.04px; width:31.26px; height:63.122px; }
 .oz-hero-art .h-tail-stem img { left:-9.42%; top:-4.67%; width:118.84%; height:109.34%; }
 .oz-hero-art .h-tail-tuft { left:162.43px; top:116.57px; width:25.249px; height:17.253px; }
+/* Sir Onz is alive on Home (motion.heroIdle): a blink every few seconds, a slow breath, a tail sway. Paused off screen
+   or while the app is hidden; none at all under reduced motion. */
+.oz-hero-art.is-alive .h-eye { transform-origin:50% 50%; animation:oz-hero-blink 5.5s ease-in-out infinite; }
+.oz-hero-art.is-alive .h-eye-r { animation-delay:.03s; }
+.oz-hero-art.is-alive .h-lion { transform-origin:50% 100%; animation:oz-hero-breathe 4s ease-in-out infinite alternate; }
+.oz-hero-art.is-alive .h-tail-tuft { transform-origin:0% 100%; animation:oz-hero-tail 2.4s ease-in-out infinite alternate; }
+.oz-hero-art.is-idle-paused .h-eye, .oz-hero-art.is-idle-paused .h-lion, .oz-hero-art.is-idle-paused .h-tail-tuft { animation-play-state:paused; }
+@keyframes oz-hero-blink { 0%, 94%, 100% { transform:scaleY(1); } 96.5% { transform:scaleY(.1); } }
+@keyframes oz-hero-breathe { from { transform:rotate(6deg) scale(1); } to { transform:rotate(6deg) scale(1.012); } }
+@keyframes oz-hero-tail { from { transform:rotate(-6deg); } to { transform:rotate(6deg); } }
+@media (prefers-reduced-motion:reduce) { .oz-hero-art.is-alive .h-eye, .oz-hero-art.is-alive .h-lion, .oz-hero-art.is-alive .h-tail-tuft { animation:none; } }
 /* Narrow phones: shrink the art from the top-right corner so it never covers the text column. */
 @container (max-width:305px) { .oz-hero-art { transform:scale(.84); } }
 @container (max-width:270px) { .oz-hero-art { transform:scale(.72); } }
@@ -198,6 +211,7 @@ a.oz-row:active { background:var(--oz-bg-subtle); }
 
 @media (prefers-reduced-motion:reduce) {
   .oz-btn, .oz-seg-item, .oz-hero-track i, a.oz-row { transition-duration:var(--oz-dur-dissolve); }
+  .oz-btn:active, a.oz-row:active { scale:none; }
   .oz-btn[aria-busy="true"]::after { animation-duration:2s; }
 }
 

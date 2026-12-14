@@ -173,14 +173,15 @@ export function springBack(el, from, velocity = 0, { axis = 'x', duration = .5 }
 }
 /** Resistance that grows the further you pull (iOS rubber band): small pulls track the finger, long pulls barely move. */
 export const rubber = (dx, size) => Math.sign(dx) * (1 - 1 / ((Math.abs(dx) * .55) / size + 1)) * size;
-/** Wrong answer: shake the field as well as turning it red (360 ms, decaying). */
 /** Haptic pairing (Android Chrome; iPhones do not let websites vibrate). tick = a choice snapped into place,
- *  locked = a soft double knock, success = saved. Short and quiet; never on a timer. */
-const HAPTICS = { tick: 8, locked: [10, 50, 10], success: [12, 60, 24] };
+ *  locked = a soft double knock, success = saved or earned, warn = something went wrong. Short and quiet; never on a timer. */
+const HAPTICS = { tick: 8, locked: [10, 50, 10], success: [12, 60, 24], warn: [18, 40, 18] };
 export function haptic(kind = 'tick') {
   try { navigator.vibrate?.(HAPTICS[kind] || HAPTICS.tick); } catch { /* not allowed */ }
 }
+/** Wrong answer: shake the field as well as turning it red (360 ms, decaying), with a warning buzz. */
 export function shake(el) {
+  haptic('warn');
   if (!can() || reduced()) return;
   el.animate([0, -10, 10, -6, 6, -3, 0].map((x) => ({ translate: `${x}px 0` })), { duration: 360, easing: 'ease-out' });
 }
@@ -229,6 +230,9 @@ export function mountThumbs(root = document) {
     const snap = () => { rects = new Map(items(group, thumb).map((c) => [c, c.getBoundingClientRect().left])); };
     if (isNav) { snap(); group.addEventListener('click', snap, true); }
     let changedAt = 0;
+    // Haptic tick when a tap moves the selection to another option (not on re-render or when tapping the current one).
+    const onPick = (e) => { const it = e.target.closest?.('a, button'); if (it && it.parentElement === group && !it.matches(ACTIVE)) haptic('tick'); };
+    group.addEventListener('click', onPick, true);
     const mo = new MutationObserver(() => {
       changedAt = performance.now();
       if (isNav && rects && can() && !reduced()) {
@@ -239,7 +243,7 @@ export function mountThumbs(root = document) {
     });
     mo.observe(group, { subtree: true, attributes: true, attributeFilter: ['aria-selected', 'aria-current', 'aria-pressed', 'class', 'hidden'] });
     const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => place(group, thumb, performance.now() - changedAt < 400)) /* a tab change can resize the group (the panel below changes the page height and the scrollbar): keep the glide instead of snapping */ : null; ro?.observe(group);
-    stops.push(() => { mo.disconnect(); ro?.disconnect(); if (isNav) group.removeEventListener('click', snap, true); });
+    stops.push(() => { mo.disconnect(); ro?.disconnect(); group.removeEventListener('click', onPick, true); if (isNav) group.removeEventListener('click', snap, true); });
   });
   return () => stops.forEach((s) => s());
 }
@@ -278,7 +282,7 @@ export function flyPoints(delta) {
     { translate: `${x1}px ${y1}px`, scale: '.6', opacity: 0 },
   ], { duration: 760, easing: EASE.out, fill: 'forwards' });
   const done = () => chip.remove();
-  a.finished.then(() => { done(); flash(); }, done);
+  a.finished.then(() => { done(); flash(); haptic('success'); }, done);
 }
 
 /** A few design-system dots pop out from a point in `stage` (fractions of its box) and fade: used when the party hat
@@ -438,7 +442,7 @@ export async function copyWithFeedback(button, text, failMessage = 'Couldn’t c
   if (!button || button.classList.contains('is-copied')) return true;
   const html = button.innerHTML, label = button.getAttribute('aria-label');
   const iconOnly = !button.textContent.trim();
-  button.classList.add('is-copied');
+  button.classList.add('is-copied'); haptic('tick');
   if (iconOnly) button.innerHTML = ozIcon('s:check'); else button.textContent = 'Copied';
   if (label) button.setAttribute('aria-label', 'Copied');
   if (can() && !reduced()) button.animate([{ scale: '.92' }, { scale: '1' }], { duration: 220, easing: EASE.out });
@@ -464,6 +468,42 @@ export function slideClose(el) {
 /** Poking Onzo (Abode / Me+ / Kit pets on Mobbin): a soft squash from the feet and one small emote that floats up from
  *  the head and fades. Love sends a heart, Celebrate a sparkle, the rest Onzo's lime "+". Reduced motion: emote fades only. */
 const EMOTE = { love: 'heart', celebrate: 'sparkles' };
+/**
+ * Sir Onz on the Home hero is quietly alive (Mobbin: Brainly, Wolt, Brilliant, BitePal mascots): he blinks, breathes and
+ * sways his tail (CSS, .oz-hero-art.is-alive). The loops pause while the hero is off screen or the app is hidden, and
+ * never run under reduced motion (the CSS drops them). Returns a stop function for the view cleanup.
+ */
+export function heroIdle(root = document) {
+  const arts = [...root.querySelectorAll('.oz-hero-art')]; if (!arts.length) return () => {};
+  const seen = new Map(arts.map((a) => [a, true]));
+  const sync = () => arts.forEach((a) => a.classList.toggle('is-idle-paused', document.hidden || !seen.get(a)));
+  arts.forEach((a) => a.classList.add('is-alive'));
+  const io = typeof IntersectionObserver === 'function' ? new IntersectionObserver((list) => { list.forEach((en) => seen.set(en.target, en.isIntersecting)); sync(); }) : null;
+  arts.forEach((a) => io?.observe(a));
+  document.addEventListener('visibilitychange', sync); sync();
+  return () => { io?.disconnect(); document.removeEventListener('visibilitychange', sync); };
+}
+
+/**
+ * An event reaction answers the tap (Mobbin: Partiful, WhatsApp, Messenger): the emoji pops and tilts when you add it
+ * and dips when you take it back, with a tick. Reduced motion: no movement, just the tick.
+ */
+export function reactPop(button, { added = true } = {}) {
+  haptic('tick');
+  const emoji = button?.querySelector('span'); if (!emoji || !can() || reduced()) return;
+  emoji.style.display = 'inline-block';
+  emoji.animate(added ? [{ scale: '1', rotate: '0deg' }, { scale: '1.35', rotate: '-8deg', offset: .4 }, { scale: '1', rotate: '0deg' }]
+    : [{ scale: '1' }, { scale: '.9', offset: .5 }, { scale: '1' }], { duration: added ? 360 : 200, easing: EASE.out });
+}
+/** A count that changed rolls the new number up into place (180 ms) instead of jumping. Text updates immediately. */
+export function rollCount(el, text) {
+  if (el.textContent === text) return;
+  el.textContent = text;
+  if (!can() || reduced()) return;
+  el.style.display = 'inline-block';
+  el.animate([{ translate: '0 45%', opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: 180, easing: EASE.out });
+}
+
 export function poke(stage, expression) {
   const svg = stage?.querySelector('svg'); if (!svg) return;
   const still = !can() || reduced();
