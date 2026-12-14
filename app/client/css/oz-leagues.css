@@ -219,3 +219,12 @@
   .oz-lg-race-me, .oz-lg-race-me svg, .oz-lg-race-me img { width:72px; height:100px; }
 }
 .oz-lg-race-rank[hidden] { display:none; }
+
+/* Scoring rules sheet (leagueRules): title, rules as divided rows, one full-width action pinned under them
+   (Pass 4; Mobbin: Swarm leaderboard info, Deepstash streak, Snapchat score, Brilliant "What are leagues?"). */
+.oz-lg-rules { display:flex; flex-direction:column; gap:var(--oz-space-4); }
+.oz-lg-rules h2 { margin:0; padding-right:var(--oz-space-8); font:700 22px/28px var(--oz-font-display); color:var(--oz-text-primary); }
+.oz-lg-rules ul { list-style:none; margin:0; padding:0; border-top:1px solid var(--oz-border); }
+.oz-lg-rules li { margin:0; padding:var(--oz-space-3) 0; border-bottom:1px solid var(--oz-border); font:400 16px/24px var(--oz-font-ui); color:var(--oz-text-primary); }
+.oz-lg-rules li::before, .oz-lg-rules li::marker { content:none; }
+.oz-lg-rules .oz-btn-block { margin-top:var(--oz-space-2); }

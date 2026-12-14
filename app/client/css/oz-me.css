@@ -8,7 +8,7 @@
 .oz-subhead { position:relative; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; min-height:56px; margin:calc(var(--oz-space-4) * -1) calc(var(--oz-space-4) * -1) var(--oz-space-1);
   padding:0 var(--oz-space-4); border-bottom:1px solid var(--oz-border); background:var(--oz-bg-surface); }
 .oz-subhead h1 { grid-column:2; margin:0; font:600 18px/24px var(--oz-font-ui); color:var(--oz-text-primary); text-align:center; }
-.oz-subhead-back { grid-column:1; justify-self:start; display:inline-flex; align-items:center; gap:3px; min-height:var(--oz-touch); padding-right:var(--oz-space-2);
+.oz-subhead-back { grid-column:1; justify-self:start; display:inline-flex; align-items:center; gap:var(--oz-space-1); min-height:var(--oz-touch); padding-right:var(--oz-space-2);
   color:var(--oz-nav-active); font:600 14px/20px var(--oz-font-ui); text-decoration:none; }
 .oz-subhead-back .oz-ic { width:24px; height:24px; color:var(--oz-text-primary); }
 .oz-subhead-back:focus-visible { outline:2px solid var(--oz-focus-ring); outline-offset:2px; border-radius:var(--oz-radius-sm); }

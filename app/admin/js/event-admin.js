@@ -1,7 +1,7 @@
 import * as D from './data.js';
 import {galleryEvents,eventCover} from './event-catalog.js';
 import {EVENT_CATEGORIES} from './event-categories.js';
-import {eventReviewQueueHTML,mountEventReviewQueue} from './event-submissions-ui.js';
+import {eventReviewQueueHTML,mountEventReviewQueue,aboutStartersHTML,mountAboutStarters} from './event-submissions-ui.js';
 import {hepHeading,hepEmblem} from './hep-ui.js';
 import {siteUrls} from './firebase-config.js';
 import {$,$$,esc,icon,n,rm,safeImg,sheet,closeSheet,confirmSheet,busy,errText,toast,compressImage} from './ui.js';
@@ -31,7 +31,7 @@ export function openEventEditor(app,event=null){
   const source=event?.sourcePosterPage;
   const el=sheet(`<h2>${event?'Edit event':'New event'}</h2><form id="cf" class="stack event-admin-form">
     <label class="field">Event name<input name="name" required maxlength="120" value="${esc(event?.name||'')}"></label>
-    <label class="field">About the event<textarea name="description" rows="3" maxlength="1500">${esc(event?.description||'')}</textarea></label>
+    <label class="field">About the event<textarea name="description" rows="6" maxlength="1500" placeholder="What’s on: …">${esc(event?.description||'')}</textarea></label>${aboutStartersHTML()}
     <label class="field">Event category<select name="category">${EVENT_CATEGORIES.map(([id,label])=>`<option value="${id}" ${id===(event?.category||'other')?'selected':''}>${label}</option>`).join('')}</select></label>
     <div class="grid-2"><label class="field">Starts<input name="start" type="date" ${event?'':'required'} value="${esc(event?.start||'')}"></label><label class="field">Ends<input name="end" type="date" ${event?'':'required'} value="${esc(event?.end||'')}"></label></div>
     <div class="grid-2"><label class="field">Venue<input name="location" maxlength="160" value="${esc(event?.location||'')}"></label><label class="field">Time (optional)<input name="time" maxlength="80" value="${esc(event?.time||'')}"></label></div>
@@ -43,6 +43,7 @@ export function openEventEditor(app,event=null){
     <p id="event-media-status" role="status" hidden>Preparing photos…</p><p id="event-editor-error" class="event-form-error" role="alert" hidden></p>
     <div class="event-review-actions">${event?.recordId?`<button type="button" class="btn warn" id="del">${source?'Restore original event':'Delete event'}</button>`:''}<button class="btn primary" type="submit">${icon('circle-check')} Save event</button></div></form>`,{wide:true,onClose:()=>{closed=true;}});
   const form=$('#cf',el),error=$('#event-editor-error',el),save=$('button.primary',form),inputs=[$('#event-cover-input',el),$('#event-photos-input',el)];
+  mountAboutStarters(el,form.elements.description);
   const fail=err=>{if(!closed){error.textContent=errText(err);error.hidden=false;}};
   const paint=()=>{
     const image=eventCover({posterImage:cover,sourcePosterPage:source,useOriginalPoster:original},assetBase());

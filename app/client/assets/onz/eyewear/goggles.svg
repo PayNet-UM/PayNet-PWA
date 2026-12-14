@@ -1,0 +1,39 @@
+<svg width="200" height="280" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="43" y="117" width="13" height="8" rx="4" fill="url(#eye-goggles-g0)"/>
+<rect x="144" y="117" width="13" height="8" rx="4" fill="url(#eye-goggles-g1)"/>
+<rect x="95" y="118" width="10" height="6" rx="3" fill="url(#eye-goggles-g2)"/>
+<path d="M83.1396 104.5C90.7943 104.5 97 110.706 97 118.36V123.64C97 131.294 90.7943 137.5 83.1396 137.5H68.8604C61.2057 137.5 55 131.294 55 123.64V118.36C55 110.706 61.2057 104.5 68.8604 104.5H83.1396ZM69.2998 110C64.4399 110 60.5001 113.94 60.5 118.8V123.2C60.5001 128.06 64.4399 132 69.2998 132H82.7002C87.5601 132 91.4999 128.06 91.5 123.2V118.8C91.4999 113.94 87.5601 110 82.7002 110H69.2998Z" fill="url(#eye-goggles-g3)"/>
+<rect x="60.5" y="110" width="31" height="22" rx="8.8" fill="url(#eye-goggles-g4)" fill-opacity="0.35"/>
+<path d="M131.14 104.5C138.794 104.5 145 110.706 145 118.36V123.64C145 131.294 138.794 137.5 131.14 137.5H116.86C109.206 137.5 103 131.294 103 123.64V118.36C103 110.706 109.206 104.5 116.86 104.5H131.14ZM117.3 110C112.44 110 108.5 113.94 108.5 118.8V123.2C108.5 128.06 112.44 132 117.3 132H130.7C135.56 132 139.5 128.06 139.5 123.2V118.8C139.5 113.94 135.56 110 130.7 110H117.3Z" fill="url(#eye-goggles-g5)"/>
+<rect x="108.5" y="110" width="31" height="22" rx="8.8" fill="url(#eye-goggles-g6)" fill-opacity="0.35"/>
+<defs>
+<linearGradient id="eye-goggles-g0" x1="49.5" y1="117" x2="49.5" y2="125" gradientUnits="userSpaceOnUse">
+<stop stop-color="#22275E"/>
+<stop offset="1" stop-color="#3A4290"/>
+</linearGradient>
+<linearGradient id="eye-goggles-g1" x1="150.5" y1="117" x2="150.5" y2="125" gradientUnits="userSpaceOnUse">
+<stop stop-color="#22275E"/>
+<stop offset="1" stop-color="#3A4290"/>
+</linearGradient>
+<linearGradient id="eye-goggles-g2" x1="100" y1="118" x2="100" y2="124" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1E8F8A"/>
+<stop offset="1" stop-color="#3FC9C0"/>
+</linearGradient>
+<linearGradient id="eye-goggles-g3" x1="76" y1="104.5" x2="76" y2="137.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1E8F8A"/>
+<stop offset="1" stop-color="#3FC9C0"/>
+</linearGradient>
+<linearGradient id="eye-goggles-g4" x1="76" y1="110" x2="76" y2="132" gradientUnits="userSpaceOnUse">
+<stop stop-color="#BFF3FF"/>
+<stop offset="1" stop-color="#E8FBFF"/>
+</linearGradient>
+<linearGradient id="eye-goggles-g5" x1="124" y1="104.5" x2="124" y2="137.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1E8F8A"/>
+<stop offset="1" stop-color="#3FC9C0"/>
+</linearGradient>
+<linearGradient id="eye-goggles-g6" x1="124" y1="110" x2="124" y2="132" gradientUnits="userSpaceOnUse">
+<stop stop-color="#BFF3FF"/>
+<stop offset="1" stop-color="#E8FBFF"/>
+</linearGradient>
+</defs>
+</svg>

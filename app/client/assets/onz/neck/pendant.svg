@@ -1,0 +1,21 @@
+<svg width="200" height="280" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>#tile:target .onz-badge{display:none}</style><g id="tile">
+<rect x="69.75" y="169" width="4" height="17" rx="2" fill="#D4A541"/>
+<rect x="60" y="185" width="24" height="30" rx="4" fill="url(#neck-pendant-g0)"/>
+<path d="M65.1213 190.121C63.2314 188.231 64.5699 185 67.2426 185H76.7574C79.4301 185 80.7686 188.231 78.8787 190.121L74.1213 194.879C72.9497 196.05 71.0503 196.05 69.8787 194.879L65.1213 190.121Z" fill="url(#neck-pendant-g1)"/>
+<path d="M70.9393 197.061C71.5251 196.475 72.4749 196.475 73.0607 197.061L75.9393 199.939C76.5251 200.525 76.5251 201.475 75.9393 202.061L73.0607 204.939C72.4749 205.525 71.5251 205.525 70.9393 204.939L68.0607 202.061C67.4749 201.475 67.4749 200.525 68.0607 199.939L70.9393 197.061Z" fill="#FFD560"/>
+<rect x="71.5" y="197" width="1" height="8" fill="#0F7A4A"/>
+<rect x="68" y="200.5" width="8" height="1" fill="#0F7A4A"/>
+<path class="onz-badge" d="M100 163C102.761 163 105 165.239 105 168V173H110C112.761 173 115 175.239 115 178C115 180.761 112.761 183 110 183H105V188C105 190.761 102.761 193 100 193C97.2386 193 95 190.761 95 188V183H90C87.2386 183 85 180.761 85 178C85 175.239 87.2386 173 90 173H95V168C95 165.239 97.2386 163 100 163Z" fill="#E0FF3A"/>
+<defs>
+<linearGradient id="neck-pendant-g0" x1="72" y1="185" x2="72" y2="215" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0F7A4A"/>
+<stop offset="1" stop-color="#22B36E"/>
+</linearGradient>
+<linearGradient id="neck-pendant-g1" x1="72" y1="185" x2="72" y2="197" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C9952B"/>
+<stop offset="1" stop-color="#FFD560"/>
+</linearGradient>
+</defs>
+</g>
+</svg>

@@ -1,0 +1,29 @@
+<svg width="200" height="280" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>#tile:target .onz-badge{display:none}</style><g id="tile">
+<rect x="80" y="159" width="11" height="17" rx="3" fill="url(#neck-ribbon-g0)"/>
+<rect x="109" y="159" width="11" height="17" rx="3" fill="url(#neck-ribbon-g1)"/>
+<rect x="83.5" y="159" width="4" height="17" rx="2" fill="white" fill-opacity="0.85"/>
+<rect x="112.5" y="159" width="4" height="17" rx="2" fill="white" fill-opacity="0.85"/>
+<circle cx="100" cy="178" r="20" fill="url(#neck-ribbon-g2)"/>
+<circle cx="100" cy="178" r="16.5" fill="url(#neck-ribbon-g3)"/>
+<path class="onz-badge" d="M100 163C102.761 163 105 165.239 105 168V173H110C112.761 173 115 175.239 115 178C115 180.761 112.761 183 110 183H105V188C105 190.761 102.761 193 100 193C97.2386 193 95 190.761 95 188V183H90C87.2386 183 85 180.761 85 178C85 175.239 87.2386 173 90 173H95V168C95 165.239 97.2386 163 100 163Z" fill="#E0FF3A"/>
+<defs>
+<linearGradient id="neck-ribbon-g0" x1="85.5" y1="159" x2="85.5" y2="176" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C9302C"/>
+<stop offset="1" stop-color="#FF6A50"/>
+</linearGradient>
+<linearGradient id="neck-ribbon-g1" x1="114.5" y1="159" x2="114.5" y2="176" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C9302C"/>
+<stop offset="1" stop-color="#FF6A50"/>
+</linearGradient>
+<linearGradient id="neck-ribbon-g2" x1="100" y1="158" x2="100" y2="198" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C9952B"/>
+<stop offset="1" stop-color="#FFD560"/>
+</linearGradient>
+<linearGradient id="neck-ribbon-g3" x1="100" y1="161.5" x2="100" y2="194.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E0A92F"/>
+<stop offset="1" stop-color="#F7C94E"/>
+</linearGradient>
+</defs>
+</g>
+</svg>

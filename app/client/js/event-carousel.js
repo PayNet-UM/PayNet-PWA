@@ -3,6 +3,7 @@
 import { $, $$, esc, icon, sheet } from './ui.js';
 import * as OM from './oz-motion.js';
 import {EVENT_SLIDES,activeEventSlides,eventToday,feskumFloorMapAvailable} from './event-catalog.js';
+import {eventDetailLayout,eventAboutHTML} from './event-submissions-ui.js';
 export {EVENT_SLIDES};
 
 const controlPaths = {
@@ -178,11 +179,11 @@ export function mountEventCarousel(root) {
 export function openEventPoster(s,{status='', trigger=null}={}) {
   const from = trigger?.getBoundingClientRect();
   const shared = from?.width && from.height && !matchMedia('(prefers-reduced-motion: reduce)').matches && typeof Element.prototype.animate === 'function';
-  const body = sheet(`<div class="event-poster-dialog oz-poster-sheet"${shared ? ' data-shared-poster' : ''}><div class="oz-poster-tags">${status?`<span class="oz-tag oz-tag-lilac">${esc(status)}</span>`:''}<span class="oz-tag oz-tag-peach event-slide-tag">${esc(s.tag)}</span></div>
-    <h2>${esc(s.title)}</h2><p class="oz-poster-when">${esc(s.when)}</p><p class="oz-poster-where">${esc(s.where)}</p>
-    <a class="oz-poster-full" href="${imageFor(s)}" target="_blank" rel="noopener" aria-label="Open full-size poster: ${esc(s.title)}"><img src="${imageFor(s)}" alt="${esc(s.title)} — full event poster"></a>
-    ${s.note?`<p class="oz-poster-note">${esc(s.note)}</p>`:''}<p class="oz-poster-fine">Confirm current details with the organiser.</p>
-    ${feskumFloorMapAvailable()?`<a class="oz-btn oz-btn-primary oz-btn-md oz-btn-block" href="#/feskum" data-close><span>Explore stalls</span></a>`:''}</div>`,{wide:true});
+  // Photo first, then tags, title and icon rows (Mobbin: Luma, Eventbrite, Partiful event pages).
+  const body = sheet(`<div class="event-poster-dialog oz-poster-sheet oz-evd"${shared ? ' data-shared-poster' : ''}>${eventDetailLayout({ cover: imageFor(s), coverLink: true, title: s.title,
+    tags: [...(status ? [`<span class="oz-tag oz-tag-lilac">${esc(status)}</span>`] : []), `<span class="oz-tag oz-tag-peach event-slide-tag">${esc(s.tag)}</span>`],
+    rows: [['calendar', s.when, false], ['map-pin', s.where, false]], about: eventAboutHTML(s.note), fine: 'Confirm current details with the organiser.',
+    actions: feskumFloorMapAvailable() ? '<a class="oz-btn oz-btn-primary oz-btn-md" href="#/feskum" data-close><span>Explore stalls</span></a>' : '' })}</div>`,{wide:true});
   if (!shared) return;
   const poster = body.querySelector('.oz-poster-full');
   const to = poster.getBoundingClientRect();

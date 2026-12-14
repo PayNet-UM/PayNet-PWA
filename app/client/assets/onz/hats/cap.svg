@@ -1,27 +1,33 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="92.2846" height="129.199" viewBox="0 0 92.2846 129.199" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Hats">
-<ellipse id="Contact Shadow" cx="46.1423" cy="44.5273" rx="28.6082" ry="2.53783" fill="#0B0F3A" fill-opacity="0.18"/>
-<path id="Crown" d="M15.6884 41.5723C15.6884 24.9835 29.1363 11.5356 45.7251 11.5356H46.5595C63.1483 11.5356 76.5963 24.9835 76.5963 41.5723V41.5723C76.5963 43.3318 75.17 44.7581 73.4105 44.7581H18.8741C17.1147 44.7581 15.6884 43.3318 15.6884 41.5723V41.5723Z" fill="url(#paint0_linear_0_3156)"/>
-<path id="Seam" d="M48.7011 12.4584C45.0097 23.225 44.7021 33.9915 47.7783 44.7581H49.624C46.8554 33.9915 47.163 23.225 50.5468 12.4584H48.7011Z" fill="black" fill-opacity="0.12"/>
-<ellipse id="Button" cx="46.1423" cy="11.3049" rx="2.76854" ry="2.0764" fill="url(#paint1_linear_0_3156)"/>
-<path id="Brim" d="M35.2779 40.3043C50.6587 36.3053 67.1161 35.8439 84.6502 38.92C86.4959 41.9962 85.8806 44.3033 82.8045 45.8414C66.5009 43.6881 51.1201 43.5343 36.6622 45.38C34.5089 44.1495 34.0474 42.4576 35.2779 40.3043Z" fill="url(#paint2_linear_0_3156)"/>
-<circle id="Patch" cx="32.2996" cy="28.1468" r="8.30562" fill="white"/>
-<path id="Logo" d="M32.2992 23.994C33.0635 23.994 33.6837 24.6135 33.6839 25.3778V26.7626H35.0677C35.8321 26.7626 36.4522 27.382 36.4525 28.1463C36.4525 28.9109 35.8322 29.5311 35.0677 29.5311H33.6839V30.9149C33.6839 31.6794 33.0637 32.2997 32.2992 32.2997C31.5349 32.2994 30.9154 31.6793 30.9154 30.9149V29.5311H29.5306C28.7663 29.5309 28.1468 28.9107 28.1468 28.1463C28.1471 27.3822 28.7665 26.7628 29.5306 26.7626H30.9154V25.3778C30.9156 24.6137 31.535 23.9943 32.2992 23.994Z" fill="url(#paint3_linear_0_3156)"/>
-</g>
+<svg width="200" height="280" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="100" cy="96.5" rx="62" ry="5.5" fill="#0B0F3A" fill-opacity="0.18"/>
+<path d="M34 90.0959C34 54.1444 63.1444 25 99.0959 25H100.904C136.856 25 166 54.1444 166 90.0959V90.0959C166 93.9089 162.909 97 159.096 97H40.9041C37.0911 97 34 93.9089 34 90.0959V90.0959Z" fill="url(#hat-cap-0)"/>
+<path d="M105.545 27C97.5455 50.3333 96.8788 73.6667 103.545 97H107.545C101.545 73.6667 102.212 50.3333 109.545 27H105.545Z" fill="url(#hat-cap-1)" fill-opacity="0.12"/>
+<ellipse cx="100" cy="24.5" rx="6" ry="4.5" fill="url(#hat-cap-2)"/>
+<path d="M76.4545 87.3478C109.788 78.6812 145.455 77.6812 183.455 84.3478C187.455 91.0145 186.121 96.0145 179.455 99.3478C144.121 94.6812 110.788 94.3478 79.4545 98.3478C74.7879 95.6812 73.7879 92.0145 76.4545 87.3478Z" fill="url(#hat-cap-3)"/>
+<circle cx="70" cy="61" r="18" fill="url(#hat-cap-4)"/>
+<path d="M70 52C71.6569 52 73 53.3431 73 55V58H76C77.6569 58 79 59.3431 79 61C79 62.6569 77.6569 64 76 64H73V67C73 68.6569 71.6569 70 70 70C68.3431 70 67 68.6569 67 67V64H64C62.3431 64 61 62.6569 61 61C61 59.3431 62.3431 58 64 58H67V55C67 53.3431 68.3431 52 70 52Z" fill="url(#hat-cap-5)"/>
 <defs>
-<linearGradient id="paint0_linear_0_3156" x1="46.1423" y1="11.5356" x2="46.1423" y2="44.7581" gradientUnits="userSpaceOnUse">
+<linearGradient id="hat-cap-0" x1="100" y1="25" x2="100" y2="97" gradientUnits="userSpaceOnUse">
 <stop stop-color="#1FAF6B"/>
 <stop offset="1" stop-color="#4FD89A"/>
 </linearGradient>
-<linearGradient id="paint1_linear_0_3156" x1="46.1423" y1="9.22846" x2="46.1423" y2="13.3813" gradientUnits="userSpaceOnUse">
+<linearGradient id="hat-cap-1" x1="104.273" y1="27" x2="104.273" y2="97" gradientUnits="userSpaceOnUse">
+<stop stop-color="#020208"/>
+<stop offset="1" stop-color="#242424"/>
+</linearGradient>
+<linearGradient id="hat-cap-2" x1="100" y1="20" x2="100" y2="29" gradientUnits="userSpaceOnUse">
 <stop stop-color="#13804D"/>
 <stop offset="1" stop-color="#1FAF6B"/>
 </linearGradient>
-<linearGradient id="paint2_linear_0_3156" x1="60.1476" y1="36.9139" x2="60.1476" y2="45.8414" gradientUnits="userSpaceOnUse">
+<linearGradient id="hat-cap-3" x1="130.352" y1="80" x2="130.352" y2="99.3478" gradientUnits="userSpaceOnUse">
 <stop stop-color="#13804D"/>
 <stop offset="1" stop-color="#1C9A5F"/>
 </linearGradient>
-<linearGradient id="paint3_linear_0_3156" x1="32.2996" y1="23.994" x2="32.2996" y2="32.2996" gradientUnits="userSpaceOnUse">
+<linearGradient id="hat-cap-4" x1="70" y1="43" x2="70" y2="79" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DDDDE3"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<linearGradient id="hat-cap-5" x1="70" y1="52" x2="70" y2="70" gradientUnits="userSpaceOnUse">
 <stop stop-color="#1FAF6B"/>
 <stop offset="1" stop-color="#13804D"/>
 </linearGradient>

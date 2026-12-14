@@ -1,6 +1,8 @@
 import {fileURLToPath} from 'node:url';
 // Real Demo UI: admin image editing -> live student gallery. No production writes.
 import assert from 'node:assert/strict';import fs from 'node:fs';import {chromium} from 'playwright';
+// Event dates a few months ahead, so the events never expire before the test runs.
+const futureDay=(extra=0)=>new Date(Date.now()+(90+extra)*864e5).toISOString().slice(0,10);
 const BASE=process.env.BASE||'http://localhost:5173/?mode=demo',ADMIN=process.env.ADMIN||new URL('admin/?mode=demo',BASE).href;
 const SHOTS=process.env.SHOTS||'/tmp/e2e/event-admin';fs.mkdirSync(SHOTS,{recursive:true});
 const poster=page=>fileURLToPath(new URL(`../app/client/assets/feskum-2026/feed-${page}.jpg`,import.meta.url));
@@ -11,7 +13,7 @@ try{
  const admin=await ctx.newPage();admin.on('pageerror',e=>errors.push(e.message));await admin.addInitScript(()=>sessionStorage.setItem('umc-demo-session',''));await admin.goto(ADMIN);await admin.waitForSelector('[data-demo]');
  const email=await admin.locator('[data-demo]').evaluateAll(items=>items.find(e=>e.textContent.includes('Admin team')).dataset.demo);await admin.click(`[data-demo="${email}"]`);await admin.waitForSelector('#mpp-rail');await admin.goto(ADMIN+'#/campaigns');await admin.waitForSelector('.event-admin-grid');
  await admin.waitForFunction(()=>{const img=document.querySelector('.event-admin-cover');return img?.complete&&img.naturalWidth>0;});
- await admin.click('#new');const form=admin.locator('#cf');await form.locator('[name=name]').fill('Campus Photo Summit (demo)');await form.locator('[name=description]').fill('Student talks and campus photography.');await form.locator('[name=category]').selectOption('summits');await form.locator('[name=start]').fill('2026-12-12');await form.locator('[name=end]').fill('2026-12-12');await form.locator('[name=time]').fill('10 am – 4 pm');await form.locator('[name=location]').fill('UM Library');await form.locator('[name=organiser]').fill('UM Student Society');
+ await admin.click('#new');const form=admin.locator('#cf');await form.locator('[name=name]').fill('Campus Photo Summit (demo)');await form.locator('[name=description]').fill('Student talks and campus photography.');await form.locator('[name=category]').selectOption('summits');await form.locator('[name=start]').fill(futureDay());await form.locator('[name=end]').fill(futureDay());await form.locator('[name=time]').fill('10 am – 4 pm');await form.locator('[name=location]').fill('UM Library');await form.locator('[name=organiser]').fill('UM Student Society');
  await form.locator('#event-cover-input').setInputFiles(poster('03'));await admin.waitForSelector('#event-cover-preview img');await admin.waitForFunction(()=>!document.querySelector('#event-cover-input').disabled);
  await form.locator('#event-photos-input').setInputFiles([poster('04'),poster('07')]);await admin.waitForFunction(()=>document.querySelectorAll('#event-extra-previews img').length===2&&!document.querySelector('#event-photos-input').disabled);
  await admin.screenshot({path:SHOTS+'/admin-editor.png'});await form.locator('button.primary').click();await admin.waitForFunction(()=>!document.querySelector('#sheet[open]'));

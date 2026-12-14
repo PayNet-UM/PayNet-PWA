@@ -1,0 +1,35 @@
+<svg width="200" height="280" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect x="43" y="116" width="16" height="4" rx="2" fill="#8AAB00"/>
+<rect x="141" y="116" width="16" height="4" rx="2" fill="#8AAB00"/>
+<rect x="92" y="118" width="16" height="4" rx="2" fill="#8AAB00"/>
+<use xlink:href="#eye-plus-s0" fill="url(#eye-plus-g0)" fill-opacity="0.18"/>
+<mask id="eye-plus-s1" fill="white">
+<use xlink:href="#eye-plus-s0"/>
+</mask>
+<path d="M81.5 99C85.9183 99 89.5 102.582 89.5 107V107.5H90C94.4183 107.5 98 111.082 98 115.5V126.5C98 130.918 94.4183 134.5 90 134.5H89.5V135C89.5 139.418 85.9183 143 81.5 143H70.5C66.0817 143 62.5 139.418 62.5 135V134.5H62C57.5817 134.5 54 130.918 54 126.5V115.5C54 111.082 57.5817 107.5 62 107.5H62.5V107C62.5 102.582 66.0817 99 70.5 99H81.5Z" stroke-width="8" stroke-linejoin="round" stroke="url(#eye-plus-g1)" mask="url(#eye-plus-s1)"/>
+<use xlink:href="#eye-plus-s2" fill="url(#eye-plus-g2)" fill-opacity="0.18"/>
+<mask id="eye-plus-s3" fill="white">
+<use xlink:href="#eye-plus-s2"/>
+</mask>
+<path d="M129.5 99C133.918 99 137.5 102.582 137.5 107V107.5H138C142.418 107.5 146 111.082 146 115.5V126.5C146 130.918 142.418 134.5 138 134.5H137.5V135C137.5 139.418 133.918 143 129.5 143H118.5C114.082 143 110.5 139.418 110.5 135V134.5H110C105.582 134.5 102 130.918 102 126.5V115.5C102 111.082 105.582 107.5 110 107.5H110.5V107C110.5 102.582 114.082 99 118.5 99H129.5Z" stroke-width="8" stroke-linejoin="round" stroke="url(#eye-plus-g3)" mask="url(#eye-plus-s3)"/>
+<defs>
+<linearGradient id="eye-plus-g0" x1="76" y1="99" x2="76" y2="143" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DDDDE3"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<linearGradient id="eye-plus-g1" x1="76" y1="99" x2="76" y2="143" gradientUnits="userSpaceOnUse">
+<stop stop-color="#9CC100"/>
+<stop offset="1" stop-color="#E0FF3A"/>
+</linearGradient>
+<linearGradient id="eye-plus-g2" x1="124" y1="99" x2="124" y2="143" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DDDDE3"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<linearGradient id="eye-plus-g3" x1="124" y1="99" x2="124" y2="143" gradientUnits="userSpaceOnUse">
+<stop stop-color="#9CC100"/>
+<stop offset="1" stop-color="#E0FF3A"/>
+</linearGradient>
+<path id="eye-plus-s0" d="M81.5 99C85.9183 99 89.5 102.582 89.5 107V107.5H90C94.4183 107.5 98 111.082 98 115.5V126.5C98 130.918 94.4183 134.5 90 134.5H89.5V135C89.5 139.418 85.9183 143 81.5 143H70.5C66.0817 143 62.5 139.418 62.5 135V134.5H62C57.5817 134.5 54 130.918 54 126.5V115.5C54 111.082 57.5817 107.5 62 107.5H62.5V107C62.5 102.582 66.0817 99 70.5 99H81.5Z"/>
+<path id="eye-plus-s2" d="M129.5 99C133.918 99 137.5 102.582 137.5 107V107.5H138C142.418 107.5 146 111.082 146 115.5V126.5C146 130.918 142.418 134.5 138 134.5H137.5V135C137.5 139.418 133.918 143 129.5 143H118.5C114.082 143 110.5 139.418 110.5 135V134.5H110C105.582 134.5 102 130.918 102 126.5V115.5C102 111.082 105.582 107.5 110 107.5H110.5V107C110.5 102.582 114.082 99 118.5 99H129.5Z"/>
+</defs>
+</svg>

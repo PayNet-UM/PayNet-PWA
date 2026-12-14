@@ -1,0 +1,25 @@
+<svg width="200" height="280" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="100" cy="98.5" rx="64" ry="5.5" fill="#0B0F3A" fill-opacity="0.18"/>
+<path d="M36 81.6C36 49.7884 61.7884 24 93.6 24H106.4C138.212 24 164 49.7884 164 81.6V106H36V81.6Z" fill="url(#hat-souwester-0)"/>
+<rect x="36" y="82" width="128" height="5" fill="url(#hat-souwester-1)" fill-opacity="0.6"/>
+<ellipse cx="100" cy="90.5" rx="89.5" ry="15.5" fill="url(#hat-souwester-2)"/>
+<ellipse cx="100" cy="98.5" rx="84.5" ry="3.5" fill="url(#hat-souwester-3)" fill-opacity="0.35"/>
+<defs>
+<linearGradient id="hat-souwester-0" x1="100" y1="24" x2="100" y2="106" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E9A614"/>
+<stop offset="1" stop-color="#FFD447"/>
+</linearGradient>
+<linearGradient id="hat-souwester-1" x1="100" y1="82" x2="100" y2="87" gradientUnits="userSpaceOnUse">
+<stop stop-color="#AE7912"/>
+<stop offset="1" stop-color="#D19A2E"/>
+</linearGradient>
+<linearGradient id="hat-souwester-2" x1="100" y1="75" x2="100" y2="106" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C98A0C"/>
+<stop offset="1" stop-color="#F4BE2E"/>
+</linearGradient>
+<linearGradient id="hat-souwester-3" x1="100" y1="95" x2="100" y2="102" gradientUnits="userSpaceOnUse">
+<stop stop-color="#92620C"/>
+<stop offset="1" stop-color="#B48328"/>
+</linearGradient>
+</defs>
+</svg>

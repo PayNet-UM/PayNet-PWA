@@ -1,0 +1,17 @@
+<svg width="200" height="280" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M42 65C42 42.9086 59.9086 25 82 25H118C140.091 25 158 42.9086 158 65V88C158 90.7614 155.761 93 153 93H47C44.2386 93 42 90.7614 42 88V65Z" fill="url(#hat-bucket-0)"/>
+<path d="M15 87C15 79.8203 20.8203 74 28 74H172C179.18 74 185 79.8203 185 87V88.5C185 96.5081 178.508 103 170.5 103H29.5C21.4919 103 15 96.5081 15 88.5V87Z" fill="url(#hat-bucket-1)"/>
+<rect x="127" y="54" width="16" height="16" rx="4.5" fill="#E0FF3A"/>
+<rect x="130.5" y="60.5" width="9" height="3" rx="1.5" fill="#0B0F3A"/>
+<rect x="133.5" y="57.5" width="3" height="9" rx="1.5" fill="#0B0F3A"/>
+<defs>
+<linearGradient id="hat-bucket-0" x1="100" y1="25" x2="100" y2="93" gradientUnits="userSpaceOnUse">
+<stop stop-color="#6D55D6"/>
+<stop offset="1" stop-color="#A993FF"/>
+</linearGradient>
+<linearGradient id="hat-bucket-1" x1="100" y1="74" x2="100" y2="103" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5640B8"/>
+<stop offset="1" stop-color="#8A72F0"/>
+</linearGradient>
+</defs>
+</svg>

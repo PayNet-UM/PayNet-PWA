@@ -1,0 +1,32 @@
+<svg width="200" height="280" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>#tile:target .onz-badge{display:none}</style><g id="tile">
+<defs><linearGradient id="neck-garland-leaf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2E9A5E"/><stop offset="1" stop-color="#7FD69B"/></linearGradient><linearGradient id="neck-garland-white" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#E6EDFB"/><stop offset="1" stop-color="white"/></linearGradient><linearGradient id="neck-garland-red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D6312B"/><stop offset="1" stop-color="#FF5A4A"/></linearGradient><linearGradient id="neck-garland-core" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F5B700"/><stop offset="1" stop-color="#FFE27A"/></linearGradient>
+<path id="neck-garland-petals" d="M49.9996 144.44C53.7454 144.44 56.8526 147.165 57.4528 150.74C57.8139 150.687 58.1833 150.659 58.5592 150.659C62.7343 150.659 66.1195 154.043 66.1198 158.218C66.1198 161.13 64.4724 163.655 62.0602 164.918C62.5643 165.931 62.8502 167.072 62.8502 168.281C62.8502 172.456 59.4649 175.841 55.2897 175.841C53.2296 175.841 51.3631 175.016 49.9996 173.679C48.6361 175.016 46.7697 175.841 44.7096 175.841C40.5345 175.841 37.15 172.456 37.15 168.281C37.1501 167.073 37.4342 165.931 37.9381 164.918C35.5266 163.655 33.8805 161.129 33.8805 158.218C33.8807 154.043 37.2651 150.659 41.4401 150.659C41.8155 150.659 42.1848 150.687 42.5455 150.74C43.1455 147.165 46.2539 144.44 49.9996 144.44ZM51.1051 159.478C50.7443 159.531 50.3751 159.56 49.9996 159.56C49.624 159.56 49.2551 159.531 48.8942 159.478C48.7695 160.222 48.5355 160.927 48.2106 161.581C48.8702 161.926 49.4726 162.365 49.9996 162.881C50.5264 162.365 51.1285 161.926 51.7877 161.581C51.4629 160.928 51.2298 160.221 51.1051 159.478Z"/></defs>
+<ellipse cx="50.8518" cy="171.529" rx="5" ry="3" fill="url(#neck-garland-leaf)"/>
+<ellipse cx="54.2012" cy="180.279" rx="5" ry="3" fill="url(#neck-garland-leaf)"/>
+<ellipse cx="60.6718" cy="188.124" rx="5" ry="3" fill="url(#neck-garland-leaf)"/>
+<ellipse cx="69.8223" cy="194.53" rx="5" ry="3" fill="url(#neck-garland-leaf)"/>
+<ellipse cx="81.0295" cy="199.059" rx="5" ry="3" fill="url(#neck-garland-leaf)"/>
+<ellipse cx="93.5295" cy="201.404" rx="5" ry="3" fill="url(#neck-garland-leaf)"/>
+<ellipse cx="106.47" cy="201.404" rx="5" ry="3" fill="url(#neck-garland-leaf)"/>
+<ellipse cx="118.97" cy="199.059" rx="5" ry="3" fill="url(#neck-garland-leaf)"/>
+<ellipse cx="130.178" cy="194.53" rx="5" ry="3" fill="url(#neck-garland-leaf)"/>
+<ellipse cx="139.328" cy="188.124" rx="5" ry="3" fill="url(#neck-garland-leaf)"/>
+<ellipse cx="145.799" cy="180.279" rx="5" ry="3" fill="url(#neck-garland-leaf)"/>
+<ellipse cx="149.148" cy="171.529" rx="5" ry="3" fill="url(#neck-garland-leaf)"/>
+<g transform="translate(0 0)"><use href="#neck-garland-petals" fill="url(#neck-garland-white)"/><circle cx="50" cy="161" r="3.6" fill="url(#neck-garland-core)"/></g>
+<g transform="translate(1.7038 9.059)"><use href="#neck-garland-petals" fill="url(#neck-garland-red)"/><circle cx="50" cy="161" r="3.6" fill="url(#neck-garland-core)"/></g>
+<g transform="translate(6.6988 17.5)"><use href="#neck-garland-petals" fill="url(#neck-garland-white)"/><circle cx="50" cy="161" r="3.6" fill="url(#neck-garland-core)"/></g>
+<g transform="translate(14.6447 24.749)"><use href="#neck-garland-petals" fill="url(#neck-garland-red)"/><circle cx="50" cy="161" r="3.6" fill="url(#neck-garland-core)"/></g>
+<g transform="translate(25 30.311)"><use href="#neck-garland-petals" fill="url(#neck-garland-white)"/><circle cx="50" cy="161" r="3.6" fill="url(#neck-garland-core)"/></g>
+<g transform="translate(37.059 33.808)"><use href="#neck-garland-petals" fill="url(#neck-garland-red)"/><circle cx="50" cy="161" r="3.6" fill="url(#neck-garland-core)"/></g>
+<g transform="translate(50 35)"><use href="#neck-garland-petals" fill="url(#neck-garland-white)"/><circle cx="50" cy="161" r="3.6" fill="url(#neck-garland-core)"/></g>
+<g transform="translate(62.941 33.808)"><use href="#neck-garland-petals" fill="url(#neck-garland-red)"/><circle cx="50" cy="161" r="3.6" fill="url(#neck-garland-core)"/></g>
+<g transform="translate(75 30.311)"><use href="#neck-garland-petals" fill="url(#neck-garland-white)"/><circle cx="50" cy="161" r="3.6" fill="url(#neck-garland-core)"/></g>
+<g transform="translate(85.355 24.749)"><use href="#neck-garland-petals" fill="url(#neck-garland-red)"/><circle cx="50" cy="161" r="3.6" fill="url(#neck-garland-core)"/></g>
+<g transform="translate(93.301 17.5)"><use href="#neck-garland-petals" fill="url(#neck-garland-white)"/><circle cx="50" cy="161" r="3.6" fill="url(#neck-garland-core)"/></g>
+<g transform="translate(98.296 9.059)"><use href="#neck-garland-petals" fill="url(#neck-garland-red)"/><circle cx="50" cy="161" r="3.6" fill="url(#neck-garland-core)"/></g>
+<g transform="translate(100 0)"><use href="#neck-garland-petals" fill="url(#neck-garland-white)"/><circle cx="50" cy="161" r="3.6" fill="url(#neck-garland-core)"/></g>
+<path class="onz-badge" d="M100 163C102.761 163 105 165.239 105 168V173H110C112.761 173 115 175.239 115 178C115 180.761 112.761 183 110 183H105V188C105 190.761 102.761 193 100 193C97.2386 193 95 190.761 95 188V183H90C87.2386 183 85 180.761 85 178C85 175.239 87.2386 173 90 173H95V168C95 165.239 97.2386 163 100 163Z" fill="#E0FF3A"/>
+</g>
+</svg>

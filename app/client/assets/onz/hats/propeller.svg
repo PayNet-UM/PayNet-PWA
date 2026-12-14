@@ -1,0 +1,46 @@
+<svg width="200" height="280" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M66.5 100H33V86.0005C33 62.3762 46.6536 41.9408 66.5 32.1548V100Z" fill="url(#hat-propeller-0)"/>
+<path d="M100 100H66.5V32.1543C74.4916 28.2138 83.4872 26 93 26H100V100Z" fill="url(#hat-propeller-1)"/>
+<path d="M107 26C116.513 26 125.508 28.2138 133.5 32.1543V100H100V26H107Z" fill="url(#hat-propeller-2)"/>
+<path d="M133.5 32.1548C153.346 41.9408 167 62.3762 167 86.0005V100H133.5V32.1548Z" fill="url(#hat-propeller-3)"/>
+<rect x="28" y="78" width="144" height="22" rx="11" fill="url(#hat-propeller-4)"/>
+<ellipse cx="100" cy="96.5" rx="35" ry="7.5" fill="url(#hat-propeller-5)"/>
+<rect x="97.5" y="12" width="5" height="16" rx="2.5" fill="#22275E"/>
+<ellipse cx="80" cy="12.5" rx="19" ry="5.5" fill="url(#hat-propeller-6)"/>
+<ellipse cx="120" cy="12.5" rx="19" ry="5.5" fill="url(#hat-propeller-7)"/>
+<circle cx="100" cy="12.5" r="5" fill="#E0FF3A"/>
+<defs>
+<linearGradient id="hat-propeller-0" x1="49.75" y1="32.1548" x2="49.75" y2="100" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C93D3C"/>
+<stop offset="1" stop-color="#EB5F57"/>
+</linearGradient>
+<linearGradient id="hat-propeller-1" x1="83.25" y1="26" x2="83.25" y2="100" gradientUnits="userSpaceOnUse">
+<stop stop-color="#D5AB43"/>
+<stop offset="1" stop-color="#F7CC5F"/>
+</linearGradient>
+<linearGradient id="hat-propeller-2" x1="116.75" y1="26" x2="116.75" y2="100" gradientUnits="userSpaceOnUse">
+<stop stop-color="#279F6B"/>
+<stop offset="1" stop-color="#49C087"/>
+</linearGradient>
+<linearGradient id="hat-propeller-3" x1="150.25" y1="32.1548" x2="150.25" y2="100" gradientUnits="userSpaceOnUse">
+<stop stop-color="#795FD7"/>
+<stop offset="1" stop-color="#9B81F2"/>
+</linearGradient>
+<linearGradient id="hat-propeller-4" x1="100" y1="78" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0B0F3A"/>
+<stop offset="1" stop-color="#2D3478"/>
+</linearGradient>
+<linearGradient id="hat-propeller-5" x1="100" y1="89" x2="100" y2="104" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0B0F3A"/>
+<stop offset="1" stop-color="#3A4597"/>
+</linearGradient>
+<linearGradient id="hat-propeller-6" x1="80" y1="7" x2="80" y2="18" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C9302C"/>
+<stop offset="1" stop-color="#FF6A50"/>
+</linearGradient>
+<linearGradient id="hat-propeller-7" x1="120" y1="7" x2="120" y2="18" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2B45F0"/>
+<stop offset="1" stop-color="#5B7BFF"/>
+</linearGradient>
+</defs>
+</svg>

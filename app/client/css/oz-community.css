@@ -3,7 +3,7 @@
 
 /* ---------- Community ---------- */
 .community-page { display:flex; flex-direction:column; gap:var(--oz-space-3); padding-top:0; }
-.community-page .card.friends-hero { display:flex; flex-direction:column; align-items:stretch; gap:var(--oz-space-3); padding:0; border:0; background:none; box-shadow:none; overflow:visible; }
+.community-page .card.friends-hero { margin:0; display:flex; flex-direction:column; align-items:stretch; gap:var(--oz-space-3); padding:0; border:0; background:none; box-shadow:none; overflow:visible; }
 .community-page .friends-hero::before, .community-page .friends-hero::after { content:none; }
 .community-page .friends-player, .community-page .friends-kicker, .community-page .friends-purpose { display:none; }
 .community-page .friends-hero-copy { display:flex; align-items:center; justify-content:space-between; gap:var(--oz-space-3); flex-wrap:wrap; }
@@ -87,7 +87,7 @@
 .community-page[data-ctab="fund"] :is(.community-shortcuts, .oz-cventures, .friends-claim, #friend-search, #friend-lists) { display:none; }
 .community-page #friend-lists:focus, .community-page #community-welfare:focus, .community-page #community-circle:focus { outline:none; }
 /* Username tag beside the title: readable contrast and a real touch target for Copy */
-.community-page .username-tag { display:inline-flex; align-items:center; gap:2px; padding:0 0 0 var(--oz-space-3); border:0; border-radius:var(--oz-radius-pill); background:var(--oz-bg-surface);
+.community-page .username-tag { margin:0; display:inline-flex; align-items:center; gap:2px; padding:0 0 0 var(--oz-space-3); border:0; border-radius:var(--oz-radius-pill); background:var(--oz-bg-surface);
   color:var(--oz-text-secondary); font:600 13px/20px var(--oz-font-ui); opacity:1; }
 .community-page .username-copy { display:grid; place-items:center; width:var(--oz-touch); height:36px; padding:0; border:0; background:none; color:var(--oz-nav-active); cursor:pointer; }
 .community-page .username-copy .ic { width:18px; height:18px; }

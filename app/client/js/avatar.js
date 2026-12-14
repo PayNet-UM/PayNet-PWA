@@ -20,8 +20,15 @@ export const FACES = [['smile', 'Smile'], ['grin', 'Grin'], ['wink', 'Wink']];
 
 // Hats (Figma "Hats" 416:123, wardrobe 696:13625). Ids are unchanged from production; a third value is the level that unlocks it.
 // Order follows the wardrobe grid (696:13647): free hats, the level hats, then the songkok.
-export const HATS = [['none', 'No hat'], ['beanie', 'Beanie'], ['cap', 'Cap'], ['party', 'Party hat'],
-  ['mushroom', 'Barista cap', 'Regular'], ['headband', 'KK headband'], ['grad', 'Explorer hat', 'Explorer'], ['crown', 'Crown', 'Campus champion'], ['songkok', 'Songkok']];
+// Figma "Unlockable hats" (416:9993), in Figma order; art re-exported Dec 2026 (Pass 4). Third value = the points level that
+// unlocks it (POINT_LEVELS); nothing is bought. Free: everyday and identity hats (Songkok and KK headband are never locked).
+// Locked by value: simple extras at Regular, themed/earned looks at Explorer, statement hats at Campus champion, the
+// most elaborate (Lion dance head) at Legend.
+export const HATS = [['none', 'No hat'], ['beanie', 'Beanie'], ['tabung', 'Tabung beanie', 'Regular'], ['propeller', 'Propeller beanie', 'Regular'],
+  ['cap', 'Cap'], ['bucket', 'Bucket hat'], ['souwester', 'Sou’wester', 'Regular'], ['hardhat', 'Hard hat', 'Explorer'],
+  ['grad', 'Explorer hat', 'Explorer'], ['dealhunter', 'Deal hunter', 'Explorer'], ['mushroom', 'Barista cap', 'Regular'],
+  ['party', 'Party hat'], ['headband', 'KK headband'], ['songkok', 'Songkok'], ['tophat', 'Top hat', 'Campus champion'],
+  ['crown', 'Crown', 'Campus champion'], ['liondance', 'Lion dance head', 'Legend']];
 
 // Skins in the order and with the level locks of the wardrobe colours grid (696:13715). Every lock is a level,
 // which production already grants; nothing is bought. Palette = shell top, shell bottom, face top, face bottom.
@@ -67,9 +74,16 @@ export const ONZ_SKINS = [
 
 // Wardrobe extras (Figma Wardrobe · Eyewear 783:1914, Scarves 783:1971, Backgrounds 783:2028, Faculty collection 1223:69722).
 // Stored together in avatar.wear so the avatar map keeps the pre-redesign fields and stays within the rules' 16-key limit.
-export const EYEWEAR = [['none', 'None'], ['round', 'Round glasses']];
-export const NECKWEAR = [['none', 'None'], ['campus-scarf', 'Campus scarf']];
-export const BACKDROPS = [['sky', 'Sky'], ['campus', 'Campus'], ['night', 'Night'], ['lime', 'Lime'], ['plain', 'Plain']];
+// Eyewear and neck pieces (Figma Character → Unlockable 416:9993) and landmark backgrounds (UI Design System →
+// Wardrobe Stage, Background=<landmark>). Third field = the level that unlocks it, as for hats; everyday pieces are free,
+// branded, rarer or showier ones wait for a level. Nothing is bought with points.
+export const EYEWEAR = [['none', 'None'], ['round', 'Round glasses'], ['squares', 'Study squares'], ['plus', 'Plus specs', 'Regular'],
+  ['halfmoon', 'Half-moons', 'Regular'], ['goggles', 'Lab goggles', 'Explorer'], ['shades', 'Payday shades', 'Explorer'], ['monocle', 'Monocle', 'Campus champion']];
+export const NECKWEAR = [['none', 'None'], ['campus-scarf', 'Campus scarf'], ['bowtie', 'Bow tie'], ['lanyard', 'Matric lanyard'],
+  ['headphones', 'Neck headphones', 'Regular'], ['neckerchief', 'Kembara neckerchief', 'Explorer'], ['pendant', 'Sampul pendant', 'Explorer'],
+  ['garland', 'Flower garland', 'Campus champion'], ['ribbon', 'Champion ribbon', 'Legend']];
+export const BACKDROPS = [['sky', 'Sky'], ['campus', 'Campus'], ['night', 'Night'], ['lime', 'Lime'], ['plain', 'Plain'],
+  ['menara-kl', 'Menara KL', 'Regular'], ['penang', 'Penang Bridge', 'Explorer'], ['petronas', 'Petronas Towers', 'Campus champion']];
 // Faculty looks: [code, faculty (as stored on profiles), outfit, has a layer over the head, wardrobe items it hides].
 // NUR has no faculty in the app yet, so no student owns it.
 export const LOOKS = [
@@ -183,7 +197,8 @@ export function heroWear(raw) {
 }
 
 // Top and bottom stops of each Background's sky (from assets/onz/backgrounds/*.svg), for the round picture.
-const BACKDROP_SKY = { sky: ['#8CC8FF', '#D8EEFF'], campus: ['#FFD27A', '#FFF1CF'], night: ['#1B1F4A', '#3B3F86'], lime: ['#E0FF3A', '#F4FFB8'], plain: ['#DDE8FA', '#F6F8FF'] };
+const BACKDROP_SKY = { sky: ['#8CC8FF', '#D8EEFF'], campus: ['#FFD27A', '#FFF1CF'], night: ['#1B1F4A', '#3B3F86'], lime: ['#E0FF3A', '#F4FFB8'], plain: ['#DDE8FA', '#F6F8FF'],
+  'menara-kl': ['#8FC8FB', '#E3F2FF'], penang: ['#8FC8FB', '#E3F2FF'], petronas: ['#8FC8FB', '#E3F2FF'] };
 
 // Each residential college's colour in the KK League (Figma "Onzo · <colour>" in 08 · Leagues · Production 696:13575).
 export const COLLEGE_SKIN = { KK1: 'blue', KK2: 'red', KK3: 'orange', KK4: 'yellow', KK5: 'green', KK6: 'teal', KK7: 'purple',
@@ -200,6 +215,12 @@ export function collegeLionSVG(code, { size = 38 } = {}) {
 export function hatUnlocked(hatId, levelName, levelNames) {
   const h = HATS.find((x) => x[0] === hatId); if (!h || !h[2]) return true;
   return levelNames.indexOf(levelName) >= levelNames.indexOf(h[2]);
+}
+const WEAR_LISTS = { eyewear: EYEWEAR, neck: NECKWEAR, backdrop: BACKDROPS };
+/** Eyewear, neck pieces and backgrounds unlock by level the same way hats do. */
+export function wearUnlocked(kind, id, levelName, levelNames) {
+  const w = (WEAR_LISTS[kind] || []).find((x) => x[0] === id); if (!w || !w[2]) return true;
+  return levelNames.indexOf(levelName) >= levelNames.indexOf(w[2]);
 }
 export function skinUnlocked(skinId, levelName, levelNames) {
   const s = ONZ_SKINS.find((x) => x[0] === skinId); if (!s || !s[2]) return true;

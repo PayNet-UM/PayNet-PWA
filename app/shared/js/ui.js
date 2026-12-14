@@ -43,6 +43,8 @@ export function toast(msg, bad = false) {
   if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); document.body.append(el); }
   const ms = bad ? 6500 : 3600;
   el.textContent = msg; el.classList.toggle('bad', bad);
+  // Errors get a short warning buzz on touch phones (Android; the dashboard on a desktop stays silent).
+  if (bad) try { if (matchMedia('(pointer:coarse)').matches) navigator.vibrate?.([18, 40, 18]); } catch { /* not allowed */ }
   // Restart the time-left line (Klook / DoorDash toasts on Mobbin) for each new message.
   el.style.setProperty('--toast-ms', ms + 'ms'); el.classList.remove('show'); void el.offsetWidth; el.style.translate = ''; el.classList.add('show');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), ms);

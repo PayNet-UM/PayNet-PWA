@@ -35,7 +35,9 @@
 /* ---------- Button (431:75) ---------- */
 .oz-btn { display:inline-flex; align-items:center; justify-content:center; gap:var(--oz-space-2); min-height:var(--oz-touch);
   border:1px solid transparent; border-radius:var(--oz-radius-pill); cursor:pointer; text-decoration:none; white-space:nowrap;
-  transition:background-color 120ms var(--oz-ease-out), opacity 120ms var(--oz-ease-out), transform 120ms var(--oz-ease-out); }
+  transition:background-color 120ms var(--oz-ease-out), opacity 120ms var(--oz-ease-out), transform 120ms var(--oz-ease-out), scale 120ms var(--oz-ease-out); }
+/* Press feel: every button gives a little under the thumb, like the chips and cards already do */
+.oz-btn:active:not(:disabled):not([aria-busy="true"]) { scale:.97; }
 .oz-btn-md { padding:var(--oz-space-4) 24px; font:700 16px/20px var(--oz-font-ui); }
 .oz-btn-sm { padding:var(--oz-space-3) 16px; font:600 14px/20px var(--oz-font-ui); }
 .oz-btn-block { display:flex; width:100%; }
@@ -97,9 +99,9 @@
 .oz-row-title { font:600 16px/24px var(--oz-font-ui); color:var(--oz-text-primary); overflow-wrap:anywhere; }
 .oz-row-sub { font:500 12px/16px var(--oz-font-ui); color:var(--oz-text-secondary); overflow-wrap:anywhere; }
 .oz-row .oz-row-chev { width:24px; height:24px; color:var(--oz-text-primary); }
-a.oz-row { transition:background-color 120ms var(--oz-ease-out); }
+a.oz-row { transition:background-color 120ms var(--oz-ease-out), scale 120ms var(--oz-ease-out); }
 @media (hover:hover) { a.oz-row:hover { background:var(--oz-bg-subtle); } }
-a.oz-row:active { background:var(--oz-bg-subtle); }
+a.oz-row:active { background:var(--oz-bg-subtle); scale:.99; }
 
 /* ---------- Section head ---------- */
 .oz-section-head { display:flex; align-items:baseline; justify-content:space-between; gap:var(--oz-space-3); margin:0 0 var(--oz-space-3); }
@@ -133,6 +135,9 @@ a.oz-row:active { background:var(--oz-bg-subtle); }
   border-radius:var(--oz-radius-lg); background:var(--oz-bg-surface); text-align:center; }
 .oz-empty-title { margin:0; font:600 18px/24px var(--oz-font-ui); color:var(--oz-text-primary); }
 .oz-empty-body { margin:0; font:400 14px/20px var(--oz-font-ui); color:var(--oz-text-secondary); max-width:36ch; }
+/* An empty state always takes the whole row of the grid it lands in, so web never shows one lonely cell (Pass 4). */
+.oz-empty { grid-column:1 / -1; width:100%; box-sizing:border-box; }
+@media (min-width:1024px) { .oz-empty { padding-block:var(--oz-space-9); } }
 
 /* ---------- Points Hero (433:115) 358×198, art anchored to the right edge ---------- */
 .oz-hero { position:relative; overflow:hidden; isolation:isolate; min-height:198px; padding:var(--oz-space-5);
@@ -153,7 +158,7 @@ a.oz-row:active { background:var(--oz-bg-subtle); }
 .oz-hero-hit:focus-visible { outline:2px solid var(--oz-lime-500); outline-offset:-4px; }
 @media (hover:hover) { .oz-hero:has(.oz-hero-hit:hover) .h-wave { filter:brightness(1.04); } }
 .oz-hero-art > img, .oz-hero-art > span, .oz-hero-art span, .oz-hero-art img, .oz-hero-art i { position:absolute; display:block; }
-.oz-hero-art .h-ring { right:-23px; top:22px; width:171px; height:171px; border-radius:50%; background:var(--oz-blue-600); }
+.oz-hero-art .h-ring { right:-23px; top:22px; width:171px; height:171px; border-radius:50%; background:var(--oz-lime-100); }
 .oz-hero-art .h-halo { right:-19.44px; top:25.56px; width:163.875px; height:163.875px; border-radius:50%; background:var(--oz-lime-100); }
 .oz-hero-art .h-pose { right:-174.67px; top:-32px; width:370.667px; height:401.167px; display:flex; align-items:center; justify-content:center; }
 .oz-hero-art .h-wave { position:relative; width:289.761px; height:334.247px; transform:rotate(-16deg); }
@@ -177,21 +182,36 @@ a.oz-row:active { background:var(--oz-bg-subtle); }
 .oz-hero-art .h-tail-stem { left:147.28px; top:122.04px; width:31.26px; height:63.122px; }
 .oz-hero-art .h-tail-stem img { left:-9.42%; top:-4.67%; width:118.84%; height:109.34%; }
 .oz-hero-art .h-tail-tuft { left:162.43px; top:116.57px; width:25.249px; height:17.253px; }
+/* Sir Onz is alive on Home (motion.heroIdle): a blink every few seconds, a slow breath, a tail sway. Paused off screen
+   or while the app is hidden; none at all under reduced motion. */
+.oz-hero-art.is-alive .h-eye { transform-origin:50% 50%; animation:oz-hero-blink 5.5s ease-in-out infinite; }
+.oz-hero-art.is-alive .h-eye-r { animation-delay:.03s; }
+.oz-hero-art.is-alive .h-lion { transform-origin:50% 50%; animation:oz-hero-breathe 4s ease-in-out infinite alternate; }
+.oz-hero-art.is-alive .h-tail-tuft { transform-origin:0% 100%; animation:oz-hero-tail 2.4s ease-in-out infinite alternate; }
+.oz-hero-art.is-idle-paused .h-eye, .oz-hero-art.is-idle-paused .h-lion, .oz-hero-art.is-idle-paused .h-tail-tuft { animation-play-state:paused; }
+@keyframes oz-hero-blink { 0%, 94%, 100% { transform:scaleY(1); } 96.5% { transform:scaleY(.1); } }
+@keyframes oz-hero-breathe { from { transform:rotate(6deg) scale(1); } to { transform:rotate(6deg) scale(1.012); } }
+@keyframes oz-hero-tail { from { transform:rotate(-6deg); } to { transform:rotate(6deg); } }
+@media (prefers-reduced-motion:reduce) { .oz-hero-art.is-alive .h-eye, .oz-hero-art.is-alive .h-lion, .oz-hero-art.is-alive .h-tail-tuft { animation:none; } }
 /* Narrow phones: shrink the art from the top-right corner so it never covers the text column. */
 @container (max-width:305px) { .oz-hero-art { transform:scale(.84); } }
 @container (max-width:270px) { .oz-hero-art { transform:scale(.72); } }
 
-/* ---------- Toast (721:35556) — restyles the shared #toast ---------- */
-.toast { left:50%; right:auto; width:min(358px, calc(100vw - 32px)); min-height:48px; display:flex; align-items:center; gap:var(--oz-space-3);
-  padding:12px var(--oz-space-4); border-radius:var(--oz-radius-md); background:var(--oz-blue-900); color:var(--oz-text-on-brand);
-  font:600 14px/20px var(--oz-font-ui); box-shadow:var(--oz-shadow-toast); text-align:left; }
-.toast::before { content:''; flex:none; width:22px; height:22px; border-radius:var(--oz-radius-md);
-  background:var(--oz-lime-500) url(../assets/onz/toast/success.svg) center/14px 14px no-repeat; }
-.toast.bad::before { background-color:var(--oz-toast-error); background-image:url(../assets/onz/toast/error.svg); }
+/* ---------- Toast (721:35556) — restyles the shared #toast ----------
+   One plain ink bar: text only, no coloured icon tile and no time-left line (Pass 4; Mobbin: Linear, Spotify,
+   Headspace, Quo, Jobber snackbars). Errors keep the same bar with a monochrome alert glyph, never a colour stripe. */
+.toast { left:50%; right:auto; width:calc(100vw - 32px); max-width:420px; min-height:48px; display:flex; align-items:center; gap:var(--oz-space-2);
+  padding:var(--oz-space-3) var(--oz-space-4); border-radius:var(--oz-radius-md); background:var(--oz-blue-900); color:var(--oz-text-on-brand);
+  font:500 14px/20px var(--oz-font-ui); box-shadow:var(--oz-shadow-toast); text-align:left; }
+.toast::before { content:none; }
+.toast.bad::before { content:''; flex:none; width:18px; height:18px; background:currentColor; opacity:.72;
+  -webkit-mask:url(../icons/oz/solid/alert.svg) center/contain no-repeat; mask:url(../icons/oz/solid/alert.svg) center/contain no-repeat; }
 .toast.bad { background:var(--oz-blue-900); }
+@media (min-width:1024px) { .toast { width:max-content; } }
 
 @media (prefers-reduced-motion:reduce) {
   .oz-btn, .oz-seg-item, .oz-hero-track i, a.oz-row { transition-duration:var(--oz-dur-dissolve); }
+  .oz-btn:active, a.oz-row:active { scale:none; }
   .oz-btn[aria-busy="true"]::after { animation-duration:2s; }
 }
 
@@ -295,6 +315,27 @@ dialog.sheet :is(.oz-sheet-center, .oz-friend-sheet, .av-unlock) :is(h2, h3) { p
 .oz-auth-terms .link { padding:0; border:0; background:none; font:inherit; color:inherit; text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
 .oz-auth .auth-info-links { display:flex; align-items:center; gap:var(--oz-space-4); margin:0; font:500 12px/16px var(--oz-font-ui); color:var(--oz-text-secondary); }
 .oz-auth .auth-info-links a { display:inline-flex; align-items:center; min-height:44px; color:var(--oz-text-primary); text-decoration:none; }
+/* Profile set-up (sign-up step 2). Mobbin: Instagram, Zip, Stake, talabat. One column, no helper boxes,
+   optional referral as a plain field, one terms line above a full-width Continue, secondary actions centred below. */
+.oz-auth .ob-steps { margin:0 0 var(--oz-space-2); flex-wrap:wrap; row-gap:var(--oz-space-2); }
+.oz-auth .ob-steps span { white-space:nowrap; }
+.oz-auth .ob-steps li.done .ic { background:var(--oz-success); color:#fff; }
+.oz-auth .ob-head h1 { margin:0; font:800 28px/34px var(--oz-font-display); color:var(--oz-text-primary); text-wrap:balance; }
+.oz-auth .ob-head .lede { margin:var(--oz-space-2) 0 0; font:400 15px/22px var(--oz-font-ui); color:var(--oz-text-secondary); overflow-wrap:anywhere; }
+.oz-auth .ob-head .lede b { font-weight:600; color:var(--oz-text-primary); }
+.oz-auth .ob-form { display:flex; flex-direction:column; gap:var(--oz-space-4); }
+.oz-auth .ob-form.hidden { display:none; }
+.oz-auth .ob-form .role-pick label { padding:var(--oz-space-4); }
+.oz-auth .ob-form .role-pick .faint { font:400 13px/18px var(--oz-font-ui); }
+.oz-auth .ob-lock { display:flex; align-items:center; gap:var(--oz-space-2); font:500 12px/16px var(--oz-font-ui); color:var(--oz-text-secondary); }
+.oz-auth .ob-lock .ic { width:14px; height:14px; flex:none; }
+.oz-auth .ob-agree { align-items:center; gap:var(--oz-space-3); padding:0; margin-top:var(--oz-space-2); font:400 14px/20px var(--oz-font-ui); color:var(--oz-text-primary); }
+.oz-auth .ob-agree input { margin:0; }
+.oz-auth .ob-agree .link, .oz-auth .ob-alt .link { padding:0; border:0; background:none; font:inherit; cursor:pointer; }
+.oz-auth .ob-agree .link { display:inline; min-height:0; color:var(--oz-blue-700); font-weight:600; text-decoration:none; }
+.oz-auth .ob-submit { width:100%; min-height:52px; }
+.oz-auth .ob-alt { display:flex; align-items:center; justify-content:center; gap:var(--oz-space-3); font:600 14px/20px var(--oz-font-ui); color:var(--oz-text-secondary); }
+.oz-auth .ob-alt .link { display:inline-flex; align-items:center; min-height:44px; color:var(--oz-blue-700); text-decoration:none; }
 .oz-auth-org { margin:var(--oz-space-1) 0 0; padding-top:var(--oz-space-3); border-top:1px solid var(--oz-border); width:100%; font:500 12px/16px var(--oz-font-ui); color:var(--oz-text-secondary); text-wrap:balance; }
 
 /* ---------------------------------------------------------------- Micro-interactions, round 6 (shared by both sites) */
@@ -302,10 +343,7 @@ dialog.sheet :is(.oz-sheet-center, .oz-friend-sheet, .av-unlock) :is(h2, h3) { p
 .toast { overflow:hidden; pointer-events:none; touch-action:none; transition:opacity 200ms ease-out, transform 240ms cubic-bezier(.22,1,.36,1), translate 200ms cubic-bezier(.22,1,.36,1); transform:translateX(-50%) translateY(12px); }
 .toast.show { pointer-events:auto; transform:translateX(-50%) translateY(0); }
 .toast.is-dragging { transition:none; }
-.toast::after { content:''; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--oz-lime-500); opacity:.85; transform-origin:left center; scale:0 1; }
-.toast.bad::after { background:var(--oz-toast-error); }
-.toast.show::after { animation:oz-toast-left var(--toast-ms, 3600ms) linear forwards; }
-@keyframes oz-toast-left { from { scale:1 1; } to { scale:0 1; } }
+.toast::after { content:none; }
 /* Sheet grabber (phones): the drag handle that pulls a sheet down to close. */
 dialog.sheet .sheet-grab { display:none; }
 @media (max-width:1023.98px) {
@@ -316,7 +354,6 @@ dialog.sheet .sheet-grab { display:none; }
 dialog.sheet.no-exit, dialog.sheet.no-exit::backdrop { transition:none !important; }
 @media (prefers-reduced-motion:reduce) {
   .toast { transition:opacity var(--oz-dur-dissolve, 150ms) linear; transform:translateX(-50%); }
-  .toast.show::after { animation:none; scale:0 1; }
 }
 
 /* ---------------------------------------------------------------- Design-system audit fixes (round 7, both sites)
@@ -374,3 +411,38 @@ dialog.sheet.no-exit, dialog.sheet.no-exit::backdrop { transition:none !importan
 .oz-fsheet-stats b { font:700 22px/28px var(--oz-font-display); color:var(--oz-text-primary); }
 .oz-fsheet-stats small { font:500 12px/16px var(--oz-font-ui); color:var(--oz-text-secondary); }
 .oz-fsheet-presets .oz-chip span { font:600 14px/20px var(--oz-font-ui); }
+
+/* ---------- Event detail (poster viewer + saved events). Photo first, then tags, title and icon rows,
+   then the "About" sections (Mobbin: Luma, Eventbrite, Partiful event pages). Shared with Admin's review sheet. ---------- */
+.oz-evd { display:flex; flex-direction:column; gap:var(--oz-space-4); min-width:0; }
+.oz-evd-cover { display:block; margin:0; border-radius:var(--oz-radius-lg); overflow:hidden; background:var(--oz-bg-subtle); }
+.oz-evd-cover img, .oz-evd-cover .event-proposal-poster { display:block; width:100%; height:auto; max-height:min(56vh, 480px); margin:0; object-fit:contain; border-radius:0; background:none; }
+.oz-evd-body { display:flex; flex-direction:column; gap:var(--oz-space-3); min-width:0; }
+.oz-evd-tags { display:flex; flex-wrap:wrap; gap:var(--oz-space-2); }
+.oz-evd .oz-evd-title { margin:0; font:700 22px/28px var(--oz-font-display); color:var(--oz-text-primary); overflow-wrap:anywhere; }
+.oz-evd-info { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--oz-space-2); }
+.oz-evd-info li { display:flex; align-items:center; gap:var(--oz-space-3); min-width:0; font:400 16px/24px var(--oz-font-ui); color:var(--oz-text-primary); overflow-wrap:anywhere; }
+.oz-evd-ic { flex:none; display:grid; place-items:center; width:40px; height:40px; border-radius:var(--oz-radius-md); background:var(--oz-blue-100); color:var(--oz-blue-700); }
+.oz-evd-ic .oz-ic, .oz-evd-ic svg { width:20px; height:20px; }
+.oz-evd-about { display:flex; flex-direction:column; gap:var(--oz-space-4); margin-top:var(--oz-space-1); padding-top:var(--oz-space-4); border-top:1px solid var(--oz-border); }
+.oz-evd-sec { display:flex; flex-direction:column; gap:var(--oz-space-1); }
+.oz-evd-sec h3 { margin:0; font:600 14px/20px var(--oz-font-ui); color:var(--oz-text-secondary); }
+.oz-evd .oz-evd-text { margin:0; white-space:normal; }
+.oz-evd .event-photo-grid { margin:0; }
+.oz-evd-fine { margin:0; font:500 12px/16px var(--oz-font-ui); color:var(--oz-text-secondary); }
+.oz-evd .oz-evd-actions { display:flex; flex-wrap:wrap; gap:var(--oz-space-3); margin:var(--oz-space-1) 0 0; }
+.oz-evd-actions .oz-btn { flex:1 1 200px; }
+/* Section starters under "About the event" (Admin editor + student submission form). */
+.oz-evd-starters { display:flex; flex-wrap:wrap; gap:var(--oz-space-2); margin-top:calc(-1 * var(--oz-space-1)); }
+.oz-evd-starters .oz-chip { display:inline-flex; align-items:center; min-height:36px; padding:0 var(--oz-space-3); border:1px solid var(--oz-border); border-radius:var(--oz-radius-pill);
+  background:var(--oz-bg-surface); color:var(--oz-text-primary); font:600 14px/20px var(--oz-font-ui); cursor:pointer; transition:scale 160ms ease-out, background-color 160ms ease-out; }
+.oz-evd-starters .oz-chip:active { scale:.96; }
+.oz-evd-starters .oz-chip[aria-pressed="true"] { border-color:var(--oz-blue-100); background:var(--oz-blue-100); color:var(--oz-blue-700); }
+.oz-evd-info-text { display:flex; flex-direction:column; min-width:0; }
+.oz-evd-info-text small { font:400 14px/20px var(--oz-font-ui); color:var(--oz-text-secondary); }
+.oz-evd-about-title { margin:0; font:600 18px/24px var(--oz-font-ui); color:var(--oz-text-primary); }
+.oz-evd .oz-evd-copy { display:flex; flex-direction:column; gap:var(--oz-space-2); font:400 16px/24px var(--oz-font-ui); color:var(--oz-text-primary); overflow-wrap:anywhere; }
+.oz-evd .oz-evd-copy p { margin:0; font:inherit; color:inherit; white-space:normal; }
+.oz-evd-list { margin:0; padding-left:var(--oz-space-5); display:flex; flex-direction:column; gap:var(--oz-space-1); }
+.oz-evd-list li { padding-left:var(--oz-space-1); }
+.oz-evd-list li::marker { color:var(--oz-text-secondary); }

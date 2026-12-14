@@ -78,6 +78,13 @@
 
 /* Full view: the sheet steps aside so Sir Onz fills the screen; the scene stays anchored to the ground */
 @media (max-width:1023px) {
+  /* Thumb zone + Fitts: on phones Save is a full-width button pinned at the bottom (Mobbin: Coinbase Wallet, BlaBlaCar,
+     theScore), not a small pill in the top corner. Close and Undo stay up top, well away from it. */
+  .av-save-pill { position:fixed; z-index:5; left:var(--oz-space-4); right:var(--oz-space-4); top:auto; bottom:calc(var(--oz-space-4) + env(safe-area-inset-bottom));
+    min-height:52px; font-size:16px; box-shadow:var(--oz-shadow-toast); }
+  .av-sheet { padding-bottom:calc(52px + var(--oz-space-4) * 2 + env(safe-area-inset-bottom)); }
+  body:has(.oz-wardrobe) .toast { bottom:calc(52px + var(--oz-space-4) * 2 + env(safe-area-inset-bottom)); }
+  .oz-wardrobe.is-full .av-save-pill { display:none; }
   .oz-wardrobe.is-full .av-stage { height:100dvh; }
   .oz-wardrobe.is-full .av-sheet { transform:translateY(100%); visibility:hidden; }
 }
@@ -140,7 +147,7 @@
 .av-modes button:focus-visible { outline:2px solid var(--oz-focus-ring); outline-offset:-2px; border-radius:var(--oz-radius-sm); }
 
 /* Item tiles: centred name under eyewear, scarves and backgrounds (783:6848, 783:6864, 783:6878) */
-.av-tile .av-tile-label { position:absolute; left:0; right:0; top:74%; padding:0 var(--oz-space-1); font:500 12px/16px var(--oz-font-ui); color:var(--oz-text-primary); text-align:center; }
+.av-tile .av-tile-label { position:absolute; left:0; right:0; bottom:var(--oz-space-2); /* bottom-anchored: a two-line name grows upward, never clipped */ padding:0 var(--oz-space-1); font:500 12px/16px var(--oz-font-ui); color:var(--oz-text-primary); text-align:center; }
 .av-tile-eyewear .av-thumb img, .av-tile-neck .av-thumb img { position:absolute; height:auto; }
 .oz-wardrobe .av-opts .av-tile-backdrop .av-thumb { position:absolute; inset:auto; left:8.33%; top:0; width:83.33%; height:76.85%; overflow:hidden; }
 .av-bg-thumb { display:block; width:100%; height:auto; margin-top:-25.56%; }
@@ -154,9 +161,11 @@
 
 /* Unlock sheet (15 · Wardrobe · Unlock 696:13752) */
 .av-unlock { display:flex; flex-direction:column; align-items:center; gap:var(--oz-space-4); padding:var(--oz-space-2) 0 var(--oz-space-4); text-align:center; }
-.av-unlock-art { position:relative; display:grid; place-items:center; width:132px; height:132px; overflow:hidden; border-radius:var(--oz-radius-xl); background:var(--oz-bg-subtle); }
-.av-unlock-art svg { width:104px; height:auto; }
-.av-unlock-hat { position:absolute; left:3%; top:22%; width:94%; height:auto; }
+.av-unlock-art { position:relative; display:grid; place-items:center; width:160px; height:160px; overflow:hidden; border-radius:var(--oz-radius-xl); background:var(--oz-bg-subtle); }
+.av-unlock-art svg { width:100px; height:140px; } /* the whole Sir Onz (200 × 280), centred: hats, ears and neck pieces never crop */
+.av-unlock-bg { position:absolute; left:0; top:0; width:100%; height:auto; }
+/* Locked eyewear, scarves and backgrounds keep their name label; the level pill moves to the top, like "Yours" on looks */
+.av-tile-eyewear .av-lock-pill, .av-tile-neck .av-lock-pill, .av-tile-backdrop .av-lock-pill { top:var(--oz-space-2); bottom:auto; }
 .av-unlock h2 { margin:0; font:800 28px/34px var(--oz-font-display); color:var(--oz-text-primary); }
 .av-unlock p { margin:0; max-width:320px; font:400 16px/24px var(--oz-font-ui); color:var(--oz-text-secondary); }
 .av-unlock-progress { display:flex; justify-content:space-between; align-items:center; width:100%; min-height:44px; padding:var(--oz-space-3) var(--oz-space-4);
